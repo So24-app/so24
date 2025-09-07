@@ -3,7 +3,7 @@ import clsx from "clsx";
 
 type FontWeight = "semibold" | "regular";
 
-export type FontSize = "xxl" | "xl" | "l" | "m" | "s" | "xs" | "xxs";
+export type FontSize = "xxxl" | "xxl" | "xl" | "l" | "m" | "s" | "xs" | "xxs";
 
 type FontColor = "text" | "player1" | "player2" | "penalty";
 

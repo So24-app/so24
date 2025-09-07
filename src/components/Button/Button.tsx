@@ -20,6 +20,7 @@ interface DiceButtonProps extends SharedButtonProps {
   color: ButtonColors;
   height?: "large" | "medium"; // default large
   fullWidth?: boolean;
+  style?: React.CSSProperties;
   // icon
 }
 interface NormalButtonProps extends SharedButtonProps {
@@ -28,6 +29,7 @@ interface NormalButtonProps extends SharedButtonProps {
   color: ButtonColors;
   height?: "large" | "medium"; // default large
   fullWidth?: boolean;
+  style?: React.CSSProperties;
   // icon
 }
 
@@ -36,6 +38,7 @@ interface RotatedButtonProps extends SharedButtonProps {
   borderOnly?: boolean; // default false
   color: Exclude<ButtonColors, "transparent">;
   height?: "x-large" | "large" | "medium"; // default large
+  style?: React.CSSProperties;
   // icon only
 }
 
@@ -48,6 +51,7 @@ export const Button: React.FC<
     className={clsx(getButtonClassesArray(props), props.className)}
     onClick={props.onClick}
     disabled={props.disabled}
+    style={props.variant === "rotated" ? props.style : undefined}
   >
     <div
       className={clsx(
