@@ -67,7 +67,20 @@ export const GameScreen: React.FC = () => {
             </Text>
           </div>
         </Button>
-
+        {currentPlayer == "player2" && (
+          <Button
+            variant="rotated"
+            color={currentPlayer}
+            className="-t-r225dg"
+            borderOnly
+            onClick={() => nextTurn()}
+            style={{ marginTop: "20px" }}
+          >
+            <Text color="text" size="m" weight="regular">
+              {t("pass")}
+            </Text>
+          </Button>
+        )}
         <div className="-t-r180dg">
           <TotalPoints points={player2.points} player="player2" />
         </div>
@@ -114,30 +127,6 @@ export const GameScreen: React.FC = () => {
               <Icon icon="pause" alt="Pause" />
               <Text color="text" size="xxl" weight="regular">
                 {seconds.toString()}
-              </Text>
-            </Button>
-          </div>
-          <div
-            style={{
-              position: "absolute",
-              top: "calc(88% + 1px)",
-              zIndex: "1000",
-              left: "50%",
-              transform: "translateX(-50%)",
-              alignItems: "center",
-              justifyContent: "center",
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            <Button
-              variant="rotated"
-              color={currentPlayer}
-              borderOnly
-              onClick={() => nextTurn()}
-            >
-              <Text color="text" size="m" weight="regular">
-                {t("pass")}
               </Text>
             </Button>
           </div>
@@ -254,7 +243,19 @@ export const GameScreen: React.FC = () => {
             </Text>
           </div>
         </Button>
-
+        {currentPlayer == "player1" && (
+          <Button
+            variant="rotated"
+            color={currentPlayer}
+            borderOnly
+            onClick={() => nextTurn()}
+            style={{ marginBottom: "20px" }}
+          >
+            <Text color="text" size="m" weight="regular">
+              {t("pass")}
+            </Text>
+          </Button>
+        )}
         <TotalPoints points={player1.points} player="player1" />
       </div>
     </div>
