@@ -51,7 +51,7 @@ export const Button: React.FC<
     className={clsx(getButtonClassesArray(props), props.className)}
     onClick={props.onClick}
     disabled={props.disabled}
-    style={props.variant === "rotated" ? props.style : undefined}
+    style={props.style}
   >
     <div
       className={clsx(

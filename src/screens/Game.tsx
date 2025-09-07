@@ -187,69 +187,32 @@ export const GameScreen: React.FC = () => {
               display: "flex",
               flexDirection: "row",
               justifyContent: "space-around",
-              width: "80%",
+              width: "95%",
               margin: "0 auto",
             }}
           >
-            <Button
-              height="medium"
-              variant="normal"
-              color={currentPlayer}
-              borderOnly
-              onClick={() => addPoints(currentPlayer, 1)}
-            >
-              <Text color="text" size="l" weight="regular">
-                1
-              </Text>
-            </Button>
-
-            <Button
-              height="medium"
-              variant="normal"
-              color={currentPlayer}
-              borderOnly
-              onClick={() => addPoints(currentPlayer, 2)}
-            >
-              <Text color="text" size="l" weight="regular">
-                2
-              </Text>
-            </Button>
-
-            <Button
-              height="medium"
-              variant="normal"
-              color={currentPlayer}
-              borderOnly
-              onClick={() => addPoints(currentPlayer, 3)}
-            >
-              <Text color="text" size="l" weight="regular">
-                3
-              </Text>
-            </Button>
-
-            <Button
-              height="medium"
-              variant="normal"
-              color={currentPlayer}
-              borderOnly
-              onClick={() => addPoints(currentPlayer, 4)}
-            >
-              <Text color="text" size="l" weight="regular">
-                4
-              </Text>
-            </Button>
-
-            <Button
-              height="medium"
-              variant="normal"
-              color={currentPlayer}
-              borderOnly
-              onClick={() => addPoints(currentPlayer, 5)}
-            >
-              <Text color="text" size="l" weight="regular">
-                5
-              </Text>
-            </Button>
+            {/** POINTS BUTTONS */}
+            {Array.from({ length: 5 }, (_, i) => (
+              <Button
+                key={i}
+                height="medium"
+                style={{
+                  width: "48px",
+                  height: "48px",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+                variant="normal"
+                color={currentPlayer}
+                borderOnly
+                onClick={() => addPoints(currentPlayer, i + 1)}
+              >
+                <Text color="text" size="l" weight="regular">
+                  {i + 1}
+                </Text>
+              </Button>
+            ))}
           </div>
         </div>
       </div>
