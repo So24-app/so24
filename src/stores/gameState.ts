@@ -297,6 +297,19 @@ export const gameStateStore = {
     gameState.screen = "ending";
     emitChange("screen");
   },
+  goLanding() {
+    if (gameState.player1.endTurn === 0) {
+      gameState.player1.endTurn = gameState.player1.turn;
+    }
+
+    if (gameState.player2.endTurn === 0) {
+      gameState.player2.endTurn = gameState.player2.turn;
+    }
+
+    gameStateStore.pauseTimer();
+    gameState.screen = "landing";
+    emitChange("screen");
+  },
   createSubscriber(...listenerKeys: ListenerKeys[]) {
     return (listener: Listener) => {
       const unsubscribeFns: (() => void)[] = [];

@@ -14,6 +14,7 @@ interface GameStateContextValues {
   startPreGameCountdown: typeof gameStateStore.startPreGameCountdown;
   pausePreGameCountdown: typeof gameStateStore.pausePreGameCountdown;
   resumePreGameCountdown: typeof gameStateStore.resumePreGameCountdown;
+  goLanding: typeof gameStateStore.goLanding;
 }
 
 export const GameStateContext = createContext<GameStateContextValues>({
@@ -31,6 +32,7 @@ export const GameStateContext = createContext<GameStateContextValues>({
   startPreGameCountdown: () => console.warn("Context not set"),
   pausePreGameCountdown: () => console.warn("Context not set"),
   resumePreGameCountdown: () => console.warn("Context not set"),
+  goLanding: () => console.warn("Context not set"),
 });
 
 export const GameStateContextProvider: React.FC<React.PropsWithChildren> = ({
@@ -50,6 +52,7 @@ export const GameStateContextProvider: React.FC<React.PropsWithChildren> = ({
       startPreGameCountdown: gameStateStore.startPreGameCountdown,
       pausePreGameCountdown: gameStateStore.pausePreGameCountdown,
       resumePreGameCountdown: gameStateStore.resumePreGameCountdown,
+      goLanding: gameStateStore.goLanding,
     }),
     []
   );

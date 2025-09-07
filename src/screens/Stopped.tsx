@@ -17,7 +17,8 @@ export const StoppedScreen: React.FC = () => {
   const { t } = useTranslation();
   const currentPlayer = useGameStateCurrentPlayer();
   const currentPlayerTurn = useGameStateCurrentPlayerTurn();
-  const { newGame, resumeGame, toggleNoDice } = useGameStateContext();
+  const { newGame, resumeGame, toggleNoDice, goLanding } =
+    useGameStateContext();
   const { value: seconds, paused } = useGameStateCountdown();
   const player1 = useGameStatePlayer1();
   const player2 = useGameStatePlayer2();
@@ -131,7 +132,7 @@ export const StoppedScreen: React.FC = () => {
             variant="normal"
             color="gradient"
             borderOnly
-            onClick={() => {}} //TODO: redirect to landingScreen
+            onClick={() => goLanding()} //TODO: redirect to landingScreen
           >
             <Icon icon="plus" alt={t("newGame")} />
             <Text color="text" size="xs" weight="regular">

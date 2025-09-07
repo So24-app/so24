@@ -9,7 +9,8 @@ import { TotalPoints } from "@Components/TotalPoints/TotalPoints";
 
 export const EndingScreen: React.FC = () => {
   const { t } = useTranslation();
-  const { calculateWinnerAndPoints, newGame } = useGameStateContext();
+  const { calculateWinnerAndPoints, newGame, goLanding } =
+    useGameStateContext();
 
   const { player1, player2, winner } = calculateWinnerAndPoints(); // handle draw
 
@@ -79,8 +80,12 @@ export const EndingScreen: React.FC = () => {
           left: "calc(50% - 67px)",
         }}
       >
-        {/* TODO: redirect to landingScreen */}
-        <Button variant="normal" color="gradient" borderOnly onClick={() => {}}>
+        <Button
+          variant="normal"
+          color="gradient"
+          borderOnly
+          onClick={() => goLanding()}
+        >
           <Icon icon="plus" alt={t("newGame")} />
           <Text color="text" size="xs" weight="regular">
             {t("newGame")}
