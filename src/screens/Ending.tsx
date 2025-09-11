@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Background } from "@Components/Background/Background";
 import { Button } from "@Components/Button/Button";
@@ -12,6 +12,20 @@ export const EndingScreen: React.FC = () => {
   const { calculateWinnerAndPoints, goLanding } = useGameStateContext();
 
   const { player1, player2, winner } = calculateWinnerAndPoints(); // handle draw
+
+  useEffect(() => {
+    const audio = new Audio("/so24/Winner.mp3");
+
+    audio.play().catch((error) => {
+      // If autoplay is blocked, play on next user interaction
+      console.error("Autoplay failed:", error);
+    });
+
+    return () => {
+      audio.pause();
+      audio.currentTime = 0;
+    };
+  }, []);
 
   return (
     <div className="-h-100v">
