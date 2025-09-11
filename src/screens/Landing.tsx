@@ -11,7 +11,7 @@ export const LandingScreen: React.FC = () => {
   const { newGame } = useGameStateContext();
 
   return (
-    <div className="-h-100v">
+    <div className="-h-100vh">
       <div
         className="-font-logo -fs-logo"
         style={{
