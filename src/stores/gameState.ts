@@ -110,6 +110,9 @@ const gameState: GameState = {
 
 let intervalId: NodeJS.Timeout | null = null;
 
+const startAudio = new Audio("/so24/Start.mp3");
+const tictocAudio = new Audio("/so24/Tictoc.mp3");
+
 export const gameStateStore = {
   setTimerAmount(timerAmount: TimerAmount) {
     gameState.timerAmount = timerAmount;
@@ -123,9 +126,24 @@ export const gameStateStore = {
 
     gameState.countdown.paused = false;
 
+    console.log(
+      "🚀 ~ startTimer ~ gameState.countdown.type:",
+      gameState.countdown.type
+    );
+
     intervalId = setInterval(() => {
       gameState.countdown.valueMs -= 100;
       gameState.countdown.value = Math.ceil(gameState.countdown.valueMs / 1000);
+      if (
+        gameState.screen !== "overtime" &&
+        gameState.countdown.type !== "starting" &&
+        gameState.countdown.value <= 8 &&
+        gameState.countdown.value >= 0
+      ) {
+        tictocAudio.play().catch((error) => {
+          console.error("Autoplay failed:", error);
+        });
+      }
       gameState.countdown.progress =
         (gameState.countdown.valueMs * 100) /
         (gameState.countdown.startingValue * 1000);
@@ -162,6 +180,9 @@ export const gameStateStore = {
     if (intervalId === null) {
       return;
     }
+    if (gameState.countdown.value < 8) {
+      tictocAudio.pause();
+    }
 
     gameState.countdown.paused = true;
     clearInterval(intervalId);
@@ -171,12 +192,20 @@ export const gameStateStore = {
   },
   startPreGameCountdown() {
     gameStateStore.startTimer();
+
+    startAudio.play().catch((error) => {
+      console.error("Autoplay failed:", error);
+    });
   },
   pausePreGameCountdown() {
     gameStateStore.pauseTimer();
+    startAudio.pause();
   },
   resumePreGameCountdown() {
     gameStateStore.startTimer();
+    startAudio.play().catch((error) => {
+      console.error("Autoplay failed:", error);
+    });
   },
   stopGame() {
     gameStateStore.pauseTimer();
