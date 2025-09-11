@@ -8,13 +8,15 @@
     "newGame": "New game",
     "start": "Start",
     "position": "Position the phone before pressing the \"start\"",
-    "turn": "Turn",
+    "turn": "Turn  ",
     "pass": "Pass",
     "points": "Points",
     "penalty": "Penalty",
     "easy": "Easy",
     "standard": "Standard",
     "hard": "Hard",
-    "continue": "Continue"
+    "continue": "Continue",
+    "timeIsUp": "TIME'S UP!",
+    "textOvertime": "If you were moving a die you have to put it in your available dice pool. Finally, press the Pass button"
   }
 }
