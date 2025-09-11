@@ -9,8 +9,7 @@ import { TotalPoints } from "@Components/TotalPoints/TotalPoints";
 
 export const EndingScreen: React.FC = () => {
   const { t } = useTranslation();
-  const { calculateWinnerAndPoints, newGame, goLanding } =
-    useGameStateContext();
+  const { calculateWinnerAndPoints, goLanding } = useGameStateContext();
 
   const { player1, player2, winner } = calculateWinnerAndPoints(); // handle draw
 
