@@ -1,1 +1,1 @@
-{"name":"So24","short_name":"So24","start_url":"/so24/","display":"standalone","background_color":"#ffffff","lang":"en","scope":"/so24/","icons":[{"src":"favicon.svg","sizes":"48x48 72x72 96x96 128x128 256x256 512x512","type":"image/svg+xml","purpose":"any"}]}
+{"name":"So24","short_name":"So24","start_url":"/so24/","display":"standalone","background_color":"#ffffff","theme_color":"#42b883","lang":"en","scope":"/so24/","icons":[{"src":"favicon.svg","sizes":"48x48 72x72 96x96 128x128 256x256 512x512","type":"image/svg+xml","purpose":"any"}]}

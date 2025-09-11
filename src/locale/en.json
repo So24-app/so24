@@ -1,16 +1,23 @@
 {
-    "translation": {
-      "title": "So24",
-      "player": "Player {{player}}",
-      "noDice": "No dice",
-      "haveDice": "Have dice",
-      "playerWins": "Player {{player}} Wins",
-      "newGame": "New game",
-      "start": "Start",
-      "position": "Position the phone before pressing the start button",
-      "turn": "Turn",
-      "pass": "Pass",
-      "points": "Points",
-      "penalty": "Penalty"
-    }
+  "translation": {
+    "title": "So24",
+    "player": "Player {{player}}",
+    "noDice": "No dice",
+    "haveDice": "Have dice",
+    "playerWins": "Player {{player}} Wins",
+    "newGame": "New game",
+    "start": "Start",
+    "position": "Position the phone before pressing the \"start\"",
+    "turn": "Turn  ",
+    "pass": "Pass",
+    "points": "Points",
+    "penalty": "Penalty",
+    "easy": "Easy",
+    "standard": "Standard",
+    "hard": "Hard",
+    "continue": "Continue",
+    "timeIsUp": "TIME'S UP!",
+    "textOvertime": "If you were moving a die you have to put it in your available dice pool. Finally, press the Pass button",
+    "winner": "WINNER"
   }
+}
