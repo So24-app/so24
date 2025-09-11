@@ -17,7 +17,7 @@
     "hard": "Hard",
     "continue": "Continue",
     "timeIsUp": "TIME'S UP!",
-    "textOvertime": "If you were moving a die you have to put it in your available dice pool. Finally, press the Pass button",
+    "textOvertime": "If you were moving a die you have to put it in your available dice pool. \n\n Finally, press the Pass button",
     "winner": "WINNER"
   }
 }
