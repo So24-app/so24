@@ -6,6 +6,9 @@ import path from 'path';
 // https://vitejs.dev/config/
 export default defineConfig({
     base: '/so24/',
+    build: {
+        outDir: 'docs',
+    },
     resolve: {
         alias: {
             '@Components': path.resolve(__dirname, './src/components'),
