@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@Components/Button/Button";
 import { Text } from "@Components/Text/Text";
@@ -24,6 +24,25 @@ export const GameScreen: React.FC = () => {
   const { value: seconds } = useGameStateCountdown();
   const player1 = useGameStatePlayer1();
   const player2 = useGameStatePlayer2();
+
+  const passAudioRef = useRef<HTMLAudioElement | null>(null);
+
+  if (!passAudioRef.current) {
+    passAudioRef.current = new Audio("/so24/Pass.m4a");
+
+    passAudioRef.current.preload = "auto";
+  }
+
+  const handlePass = () => {
+    if (passAudioRef.current) {
+      // Reset the audio to the beginning in case it was already playing
+      passAudioRef.current.currentTime = 0;
+      passAudioRef.current.play().catch((error) => {
+        console.error("Autoplay failed:", error);
+      });
+    }
+    nextTurn();
+  };
 
   return (
     <div className="-h-100vh">
@@ -70,7 +89,7 @@ export const GameScreen: React.FC = () => {
             variant="rotated"
             color={currentPlayer}
             className="-t-r225dg"
-            onClick={() => nextTurn()}
+            onClick={() => handlePass()}
             style={{ marginTop: "20px" }}
           >
             <Text color="text" size="m" weight="regular">
@@ -267,7 +286,7 @@ export const GameScreen: React.FC = () => {
           <Button
             variant="rotated"
             color={currentPlayer}
-            onClick={() => nextTurn()}
+            onClick={() => handlePass()}
             style={{ marginBottom: "20px" }}
           >
             <Text color="text" size="m" weight="regular">

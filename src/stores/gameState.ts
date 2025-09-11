@@ -126,11 +126,6 @@ export const gameStateStore = {
 
     gameState.countdown.paused = false;
 
-    console.log(
-      "🚀 ~ startTimer ~ gameState.countdown.type:",
-      gameState.countdown.type
-    );
-
     intervalId = setInterval(() => {
       gameState.countdown.valueMs -= 100;
       gameState.countdown.value = Math.ceil(gameState.countdown.valueMs / 1000);
