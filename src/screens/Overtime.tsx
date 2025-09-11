@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@Components/Button/Button";
 import { Text } from "@Components/Text/Text";
@@ -21,6 +21,19 @@ export const OvertimeScreen: React.FC = () => {
   const { nextTurn, toggleNoDice } = useGameStateContext();
   const player1 = useGameStatePlayer1();
   const player2 = useGameStatePlayer2();
+
+  useEffect(() => {
+    const audio = new Audio("/so24/Overtime.mp3");
+
+    audio.play().catch((error) => {
+      console.error("Autoplay failed:", error);
+    });
+
+    return () => {
+      audio.pause();
+      audio.currentTime = 0;
+    };
+  }, []);
 
   return (
     <div className="-h-100vh">
