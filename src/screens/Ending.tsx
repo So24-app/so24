@@ -27,7 +27,7 @@ export const EndingScreen: React.FC = () => {
   }, []);
 
   return (
-    <div className="-h-100v">
+    <div className="-h-100vh">
       <div
         style={{
           display: "flex",
