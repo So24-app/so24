@@ -102,7 +102,7 @@ export const GameScreen: React.FC = () => {
         </div>
       </div>
       <div
-        style={{ position: "relative", width: "100vw", height: "375px" }}
+        style={{ position: "relative", width: "100vw", height: "calc(100vh - 200px)" }}
         className={clsx(currentPlayer === "player2" && "-t-r180dg")}
       >
         <div>
