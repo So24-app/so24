@@ -6,6 +6,7 @@ export const fontFamily = {
 export const fontSize = {
   logo: "48px",
   xxxl: "64px",
+  xxl: "48px",
   xl: "36px",
   l: "30px",
   m: "24px",

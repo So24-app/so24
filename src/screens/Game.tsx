@@ -29,14 +29,12 @@ export const GameScreen: React.FC = () => {
     <div className="-h-100vh">
       <div
         style={{
-          position: "absolute",
-          top: 0,
-          width: "100%",
-          zIndex: "100",
+          width: "288px",
           display: "flex",
           flexDirection: "row",
           justifyContent: "space-between",
-          alignItems: "center",
+          alignItems: "flex-start",
+          margin: "8px auto",
         }}
       >
         <Button
@@ -72,7 +70,6 @@ export const GameScreen: React.FC = () => {
             variant="rotated"
             color={currentPlayer}
             className="-t-r225dg"
-            borderOnly
             onClick={() => nextTurn()}
             style={{ marginTop: "20px" }}
           >
@@ -86,14 +83,14 @@ export const GameScreen: React.FC = () => {
         </div>
       </div>
       <div
-        style={{ position: "relative", width: "100vw", height: "100vh" }}
+        style={{ position: "relative", width: "100vw", height: "375px" }}
         className={clsx(currentPlayer === "player2" && "-t-r180dg")}
       >
         <div>
           <div
             style={{
               position: "absolute",
-              top: "14%",
+              top: "0",
               alignItems: "center",
               justifyContent: "center",
               display: "flex",
@@ -112,7 +109,7 @@ export const GameScreen: React.FC = () => {
           <div
             style={{
               position: "absolute",
-              top: "20%",
+              top: "45px",
               left: "50%",
               transform: "translateX(-50%)",
             }}
@@ -134,7 +131,7 @@ export const GameScreen: React.FC = () => {
         <div
           style={{
             position: "absolute",
-            top: "45%",
+            top: "220px",
             justifyContent: "center",
             display: "flex",
             flexDirection: "row",
@@ -142,7 +139,17 @@ export const GameScreen: React.FC = () => {
             width: "100vw",
           }}
         >
-          <div style={{ display: "flex", flexDirection: "row" }}>
+          <div
+            style={{
+              position: "absolute",
+              left: "45%",
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "10px",
+            }}
+          >
             <PointHistory
               pointHistory={
                 currentPlayer === "player1"
@@ -150,24 +157,38 @@ export const GameScreen: React.FC = () => {
                   : player2.pointHistory
               }
             />
-            <div style={{ position: "absolute", left: "60%" }}>
-              <Button
-                height="medium"
-                variant="rotated"
-                color="default"
-                borderOnly
-                onClick={() => undoPoints(currentPlayer)}
-              >
-                <Icon icon="annul" alt="Annul" />
-              </Button>
-            </div>
+            {currentPlayer === "player1"
+              ? player1.pointHistory.length > 0 && (
+                  <Button
+                    height="medium"
+                    style={{ border: "none" }}
+                    variant="normal"
+                    color="transparent"
+                    borderOnly
+                    onClick={() => undoPoints(currentPlayer)}
+                  >
+                    <Icon icon="annul" alt="Annul" />
+                  </Button>
+                )
+              : player2.pointHistory.length > 0 && (
+                  <Button
+                    height="medium"
+                    style={{ border: "none" }}
+                    variant="normal"
+                    color="transparent"
+                    borderOnly
+                    onClick={() => undoPoints(currentPlayer)}
+                  >
+                    <Icon icon="annul" alt="Annul" />
+                  </Button>
+                )}
           </div>
         </div>
         <div
           id="button-container"
           style={{
             position: "absolute",
-            top: "calc(60% + 20px)",
+            top: "calc(65% + 20px)",
             width: "100%",
           }}
         >
@@ -207,13 +228,12 @@ export const GameScreen: React.FC = () => {
       </div>
       <div
         style={{
-          position: "absolute",
-          bottom: 0,
-          width: "100%",
+          width: "288px",
           display: "flex",
           flexDirection: "row",
           justifyContent: "space-between",
-          alignItems: "center",
+          alignItems: "flex-end",
+          margin: "8px auto",
         }}
       >
         <Button
@@ -247,7 +267,6 @@ export const GameScreen: React.FC = () => {
           <Button
             variant="rotated"
             color={currentPlayer}
-            borderOnly
             onClick={() => nextTurn()}
             style={{ marginBottom: "20px" }}
           >

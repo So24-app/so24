@@ -18,7 +18,7 @@ export const PointHistory: React.FC<PointHistoryProps> = ({ pointHistory }) => (
       <Text
         color="text"
         weight="regular"
-        size="l"
+        size="xxl"
         key={`point-history-${index}-${points}`}
       >
         +{points.toString()}

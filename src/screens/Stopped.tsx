@@ -50,7 +50,7 @@ export const StoppedScreen: React.FC = () => {
           color="default"
           borderOnly
           onClick={() => goLanding()}
-          style={{ padding: "none" }}
+          style={{ padding: "0px" }}
         >
           <Text color="text" size="m" weight="regular">
             {t("newGame")}

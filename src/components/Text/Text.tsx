@@ -41,6 +41,8 @@ function getFontWeightClass(fontWeight: FontWeight): string {
 
 function getFontSizeClass(fontSize: FontSize): string {
   switch (fontSize) {
+    case "xxxl":
+      return "-fs-xxxl";
     case "xxl":
       return "-fs-xxl";
     case "xl":

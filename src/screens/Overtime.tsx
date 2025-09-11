@@ -23,7 +23,7 @@ export const OvertimeScreen: React.FC = () => {
 
     return (
         <div className="-h-100vh -w-100vw" style={{ position: 'relative' }}>
-            <div
+            {/* <div
                 className="-t-r180dg"
                 style={
                     {
@@ -111,7 +111,7 @@ export const OvertimeScreen: React.FC = () => {
             }
             >
                 <TotalPoints points={player1.points} player="player1" />
-            </div>
+            </div> */}
         </div>
     );
 };
