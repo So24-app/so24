@@ -17,7 +17,6 @@ export const EndingScreen: React.FC = () => {
     const audio = new Audio("/so24/Winner.mp3");
 
     audio.play().catch((error) => {
-      // If autoplay is blocked, play on next user interaction
       console.error("Autoplay failed:", error);
     });
 
