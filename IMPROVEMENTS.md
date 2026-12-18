@@ -1,0 +1,190 @@
+# So24 improvements
+
+So24 is a companion app for a two-player board game. It keeps the time, the turns and the score.
+
+This file is where we agree what to improve before any code changes. Items 1 to 9 are the owner's list, and item 10 comes from the design notes. The order and the "done when" notes are proposals until we confirm them.
+
+## Start here
+
+**Where we are (18 December 2026)**
+- The live app has been played through and compared with the Figma design. No app code has changed yet.
+- This file is on the branch `docs/improvements-plan`.
+- Next: answer the open questions needed for step 1 (Q1 and Q2), then build step 1.
+
+**How we work**
+- Agree on an item here before changing code, and build one step at a time.
+- Work on a branch. The live site, https://so24-app.github.io/so24/, is served from the `docs/` folder on `main`, so pushing a new build there updates it for everyone.
+- `npm run deploy` deletes and replaces `docs/`, so keep notes like this one out of that folder.
+- Ask the owner before pushing or merging.
+
+**About the code**
+- React, TypeScript and Vite, with SCSS styles. Nearly all game logic is in `src/stores/gameState.ts`, and each screen is a file in `src/screens/`.
+- Run it with `npm install`, then `npm run dev`.
+
+## Game rules: do not change
+
+Confirmed by the owner on 18 December 2026. The app already works this way, except for the tie (item 1) and one penalty case (item 10).
+
+- **No dice** is not a penalty in itself. Once a player taps it and passes, the other player keeps playing turn after turn.
+- **Extra turns** cost the player who keeps playing: 1 point in total after one extra turn, 3 after two, 5 after three, and so on.
+- **The game ends** when both players have tapped "No dice", or when everyone still playing has finished their 24th turn.
+- **A tie** is when the final scores, after penalties, are equal. The final screen should say "Tie". Today it shows Player 2 as the winner.
+
+## Proposed order
+
+### Step 1: Fixes
+
+**1. Tie screen**
+- Now: equal scores show "WINNER, Player 2".
+- Design: already in Figma. The title reads "TIE", and the rest matches the winner screen without the player diamond. Use the new scoreboard from the small winner screen (see item 3).
+- Done when: equal final scores show the Figma tie screen.
+
+**2. Ticking sound carries on after passing**
+- Now: the ticking is a single 8-second clip, and passing the turn doesn't stop it.
+- Done when: the ticking stops as soon as the turn is passed or the game ends, and starts from the beginning the next time. Pausing and continuing picks it up where it left off.
+
+**10. Unfair penalty when both run out of dice in the same turn** (needs a decision, see Q1)
+- From the design notes, and confirmed in the live app on 18 December 2026.
+- Now: on Player 1's turn 2, Player 1 taps "No dice" and then Player 2 does too, before passing. Player 1 loses 1 point. If Player 1 passes first and Player 2 then taps, nobody loses a point.
+- Cause: Player 2 hasn't started turn 2 yet, so the app counts Player 1's normal turn as an extra one.
+- Possible fix: only count a turn as extra if the other player was already out of dice when it started. All other penalties stay the same.
+
+**Also needed here**
+- Fix the type error that stops `npm run build`, otherwise we can't release anything.
+- Add automated tests for scoring, penalties and turn order, so later work can't change the rules by accident.
+
+### Step 2: Design clean-up
+
+**3. Match the Figma design**
+- Needs: nothing more for most screens. Exact values are under "Design reference" below.
+- Done when: colours, fonts, sizes and spacing come from the design reference and are defined once, and each screen has been compared with its design.
+
+| Where | Live app | Figma |
+|---|---|---|
+| Player colours | `#CD218A` and `#217BCD` | `#CE1787` and `#0C85C8` |
+| Button background | Same as the page | Lighter navy, `#1C3251` |
+| Button corners | Square | Rounded: 4px on rectangular and undo buttons, 2px on the others |
+| Font weights | Only Regular is loaded | Medium on buttons, SemiBold on big titles |
+| Timer | Empty outline | Fills with a pink and blue gradient, reversed for Player 2 |
+| Top corners (opponent) | "No dice" left, score right | Score left, "No dice" right, so each player sees the same layout |
+| Undo | Small plain arrow | 48px button |
+| Penalties during play | Not shown until the end | Shown in red above the score |
+| "No dice" on TIME'S UP! | Can be tapped | Disabled |
+| Winner screen labels | "Score" and "Points" | "Final score" and "Score" |
+| Winner screen numbers | Plain score, and "- 0" when there is no penalty | White score with a plus ("+13"), red penalty with a minus ("-3"), white dash when there is none |
+| "New game" after a match | Goes to the first screen | Goes to "Position the phone", keeping the same difficulty |
+
+The scoreboard was redesigned on 18 December 2026, so far only on the small winner screen (`1321:5754`). The large winner screen and both tie screens still show the old one. Unless told otherwise, use the new one everywhere.
+
+**4. Cleaner Text and Button components**
+- Now: every Text has to spell out its size, weight and colour. Button mixes shape, colour and border options, and screens override it with their own styles.
+- Done when: there is a small set of named text styles and button types taken from Figma, and screens no longer override them.
+
+**5. Flexible layout everywhere**
+- Now: the Landing, Starting and Game screens place items at fixed positions, and several screens use fixed widths and heights. This is why Player 1's score floats mid-screen on "TIME'S UP!" on a tall phone.
+- Done when: screens use flex layout and look right on small, medium and tall phones. Decorative backgrounds can still be positioned freely.
+
+### Step 3: Clearer play
+
+**6. "No dice" button**
+- Now: after tapping, the label changes to "Have dice", which reads like a status instead of an action.
+- Design: off is navy with a crossed-out die and "No dice". On is filled with the player's light colour, with the crossed-out die, an undo arrow and the label "Annull".
+- Wording: "Annull" isn't an English word. "Undo" is suggested instead (see Q3).
+- Done when: both players can tell at a glance who is out of dice.
+
+**9. Feedback when adding points**
+- Now: only the last tap is shown (add 5 then 3, and you see "+3").
+- Design: Figma also shows only the last points added, so this needs a small design addition.
+- Done when: the points added this turn are visible (for example "+5 +3 = 8"), and each tap gives a small animation and a short sound.
+
+**7. Animations**
+- Design: the timer's gradient fill is in Figma, and should go down as time runs out.
+- Idea: the gradient borders move subtly.
+- Done when: the chosen animations run smoothly on a phone, don't delay any tap, and are reduced for people who have turned off motion on their device.
+
+### Step 4: Onboarding
+
+**8. Short, skippable introduction**
+- Covers: what the app does, passing and the timer, adding points, "No dice" and extra turns.
+- Done when: it appears on first use, can be skipped at any point, doesn't come back once skipped or finished, and can be reopened from the first screen.
+- Comes last so that it shows the final design.
+
+## Not decided yet
+
+Found in the first review, and not on the owner's list.
+
+- Save the game, so that refreshing or closing the page doesn't lose it.
+- Prevent an accidental "No dice" tap from ending the game when the other player is already out of dice.
+- Auto-format the code: the linter reports 2,395 errors, almost all formatting.
+- Share the code that the Game and "TIME'S UP!" screens repeat. This fits well with item 5.
+- Replace the default README with a real one.
+
+## Open questions
+
+Needed for step 1:
+- **Q1.** Should we fix the unfair penalty in item 10? It's the one exception to "do not change" above.
+- **Q2.** Should the ticking cover the last 8 seconds, as now, or the last 5, as in the older design notes?
+
+Needed later:
+- **Q3.** On the "No dice" button, is "Undo" OK instead of "Annull"?
+- **Q4.** The Figma logo uses the font Agency FB and the app uses Agdasima, a similar free font. Keep Agdasima?
+- **Q5.** With more sounds being added, do we want a mute button?
+- **Q6.** Which of the "Not decided yet" items do we want?
+
+## Design reference
+
+Read from Figma on 18 December 2026. The free Figma plan allows about 20 reads a month and around 16 are used, so check here first.
+
+**Colours**
+
+| Name | Value |
+|---|---|
+| Background | `#111D2E` |
+| Background light (buttons) | `#1C3251` |
+| Stroke ("No dice" border) | `#3D4858` |
+| Light (text) | `#F0F2F9` |
+| Grey | `#CBCBCB` |
+| Penalty | `#EA5454` |
+| Player 1 primary / secondary | `#CE1787` / `#F6A8D8` |
+| Player 2 primary / secondary | `#0C85C8` / `#93D3F7` |
+
+**Text** (Barlow Condensed)
+
+| Use | Size and weight |
+|---|---|
+| Timer number | 64 Regular |
+| Last points added | 48 Regular |
+| TIME'S UP!, WINNER, TIE | 40 SemiBold |
+| Score number | 32 Regular |
+| Point buttons | 30 Regular |
+| Buttons, penalty | 24 Medium |
+| Time's up message | 23 Regular |
+| "Score" and other labels | 20 Regular |
+| Turn count | 16 Regular |
+| "No dice" label | 14 Regular |
+
+**Sizes**
+
+- Screen edges: 16px at the sides. 8px top and bottom, or 32px on the end screens.
+- Diamond buttons: 80px square, rotated, 1px border in the player's secondary colour.
+- Timer: 100px square, rotated, 3px border.
+- Point, undo and "No dice" buttons: 48px square. Point buttons have a 2px border, "No dice" 1px.
+- Rectangular buttons: 24px side and 12px top and bottom padding, with a 2px gradient or 1.5px grey border.
+
+**Screens in Figma** (file `4esfmb8glh05RVCG8rHTyG`, 360 x 780 versions; each also has a 320 x 568 version)
+
+| Screen | Node | Read in detail |
+|---|---|---|
+| First screen | `1466:863` | Yes |
+| Position the phone | `1466:874` | Not yet |
+| Countdown | `1466:1009` | Not yet |
+| Pause | `1466:882` | Not yet |
+| Playing | `1466:951` | Yes |
+| Playing, with penalty | `1321:5427` (320 x 568) | Yes |
+| Time's up | `1466:993` | Yes |
+| Winner | `1321:5754` (320 x 568, newest scoreboard) | Yes |
+| Winner, old scoreboard | `1466:889` | Yes |
+| Tie, old scoreboard | `1466:920` | Yes |
+| Components | page `901:931` | Image only |
+
+On the screens with the old scoreboard, scores are red with a minus sign. Ignore that and follow the new one.
