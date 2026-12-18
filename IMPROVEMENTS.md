@@ -66,6 +66,8 @@ Confirmed by the owner on 18 December 2026. The live app already works this way,
 
 Already done in step 1: the new scoreboard (labels and numbers) on the winner and tie screens, their 40 SemiBold title, and loading the SemiBold font. The owner also asked for the content of both screens to be centred vertically, so keep that even where Figma differs.
 
+The owner prefers the original final score row: the number with a coloured label under it, the die in the middle, and clear space above the Score and Penalty rows. Don't change that layout without asking.
+
 **3. Match the Figma design**
 - Needs: nothing more for most screens. Exact values are under "Design reference" below.
 - Done when: colours, fonts, sizes and spacing come from the design reference and are defined once, and each screen has been compared with its design.
