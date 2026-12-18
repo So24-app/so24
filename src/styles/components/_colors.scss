@@ -18,14 +18,12 @@
     color: $penalty-color;
 }
 
-.-bg-player1 {
-    background: $player1-primary-color;
+.-c-background {
+    color: $background-color;
 }
 
-.-bg-player2 {
-    background: $player2-primary-color;
-}
-
-.-bg-disabled {
-    background: $disabled-color;
+.icon-tinted {
+    display: block;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
 }

@@ -44,14 +44,12 @@ export const LandingScreen: React.FC = () => {
             display: "flex",
             flexDirection: "column",
             gap: "16px",
-            width: "109px",
+            width: "fit-content",
             margin: "0 auto",
           }}
         >
           <Button
-            variant="normal"
-            color="gradient"
-            borderOnly
+            variant="gradient"
             onClick={() => newGame(40)}
           >
             <Text variant="body">
@@ -59,9 +57,7 @@ export const LandingScreen: React.FC = () => {
             </Text>
           </Button>
           <Button
-            variant="normal"
-            color="gradient"
-            borderOnly
+            variant="gradient"
             onClick={() => newGame(30)}
           >
             <Text variant="body">
@@ -69,9 +65,7 @@ export const LandingScreen: React.FC = () => {
             </Text>
           </Button>
           <Button
-            variant="normal"
-            color="gradient"
-            borderOnly
+            variant="gradient"
             onClick={() => newGame(20)}
           >
             <Text variant="body">

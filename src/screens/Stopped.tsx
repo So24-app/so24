@@ -10,63 +10,39 @@ import { Background } from "@Components/Background/Background";
 export const StoppedScreen: React.FC = () => {
   const { t } = useTranslation();
 
-  const { resumeGame, goLanding } = useGameStateContext();
+  const { resumeGame, goLanding, restartGame } = useGameStateContext();
 
   return (
     <div className="-df -dcol -j-spb -h-100vh" style={{ alignItems: "center" }}>
-      <Button
-        variant="rotated"
-        color="player2"
-        className="-t-r225dg"
-        disabled
-        style={{ marginTop: "20px" }}
-      >
-        <Text variant="body">
-          {t("player", { player: 2 })}
-        </Text>
-      </Button>
+      <div style={{ marginTop: "20px" }}>
+        <Button variant="diamond" player="player2" flipped disabled>
+          <Text variant="body">{t("player", { player: 2 })}</Text>
+        </Button>
+      </div>
       <div
         style={{
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
           alignItems: "stretch",
-          width: "135px",
           gap: "16px",
         }}
       >
-        <Button
-          variant="normal"
-          color="gradient"
-          borderOnly
-          onClick={() => resumeGame()}
-        >
-          <Text variant="body">
-            {t("continue")}
-          </Text>
+        <Button variant="filled" onClick={() => resumeGame()}>
+          <Text variant="body">{t("continue")}</Text>
         </Button>
-        <Button
-          variant="normal"
-          color="default"
-          borderOnly
-          onClick={() => goLanding()}
-          style={{ padding: "0px" }}
-        >
-          <Text variant="body">
-            {t("newGame")}
-          </Text>
+        <Button variant="secondary" onClick={() => goLanding()}>
+          <Text variant="body">{t("newGame")}</Text>
+        </Button>
+        <Button variant="tertiary" onClick={() => restartGame()}>
+          <Text variant="body">{t("restart")}</Text>
         </Button>
       </div>
-      <Button
-        variant="rotated"
-        color="player1"
-        disabled
-        style={{ marginBottom: "20px" }}
-      >
-        <Text variant="body">
-          {t("player", { player: 1 })}
-        </Text>
-      </Button>
+      <div style={{ marginBottom: "20px" }}>
+        <Button variant="diamond" player="player1" disabled>
+          <Text variant="body">{t("player", { player: 1 })}</Text>
+        </Button>
+      </div>
       <Background />
     </div>
   );

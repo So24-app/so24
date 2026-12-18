@@ -19,17 +19,11 @@ export const StartingScreen: React.FC = () => {
   return (
     <div className="-df -dcol -j-spb -h-100vh" style={{ alignItems: "center" }}>
       {progress === 100 && paused && (
-        <Button
-          variant="rotated"
-          color="player2"
-          className="-t-r225dg"
-          disabled
-          style={{ marginTop: "20px" }}
-        >
-          <Text variant="body">
-            {t("player", { player: 2 })}
-          </Text>
-        </Button>
+        <div style={{ marginTop: "20px" }}>
+          <Button variant="diamond" player="player2" flipped disabled>
+            <Text variant="body">{t("player", { player: 2 })}</Text>
+          </Button>
+        </div>
       )}
 
       {progress === 100 && paused && (
@@ -48,10 +42,7 @@ export const StartingScreen: React.FC = () => {
       )}
       {progress === 100 && paused && (
         <Button
-          variant="rotated"
-          color="gradient"
-          height="x-large"
-          borderOnly
+          variant="timer"
           onClick={() => startPreGameCountdown()}
         >
           <Icon icon="play" alt="Play" />
@@ -61,38 +52,29 @@ export const StartingScreen: React.FC = () => {
         </Button>
       )}
       {(progress < 100 || !paused) && (
-        <Button
-          variant="rotated"
-          color="gradient"
-          height="x-large"
-          borderOnly
-          onClick={() =>
-            paused ? resumePreGameCountdown() : pausePreGameCountdown()
-          }
-          style={{ margin: "auto 0" }}
-        >
-          {paused ? (
-            <Icon icon="play" alt="Play" />
-          ) : (
-            <Icon icon="pause" alt="Pause" />
-          )}
-          <Text variant="timer">
-            {seconds.toString()}
-          </Text>
-        </Button>
+        <div style={{ margin: "auto 0" }}>
+          <Button
+            variant="timer"
+            onClick={() =>
+              paused ? resumePreGameCountdown() : pausePreGameCountdown()
+            }
+          >
+            {paused ? (
+              <Icon icon="play" alt="Play" />
+            ) : (
+              <Icon icon="pause" alt="Pause" />
+            )}
+            <Text variant="timer">{seconds.toString()}</Text>
+          </Button>
+        </div>
       )}
 
       {progress === 100 && paused && (
-        <Button
-          variant="rotated"
-          color="player1"
-          disabled
-          style={{ marginBottom: "20px" }}
-        >
-          <Text variant="body">
-            {t("player", { player: 1 })}
-          </Text>
-        </Button>
+        <div style={{ marginBottom: "20px" }}>
+          <Button variant="diamond" player="player1" disabled>
+            <Text variant="body">{t("player", { player: 1 })}</Text>
+          </Button>
+        </div>
       )}
 
       <Background />

@@ -3,6 +3,7 @@ import { gameStateStore } from "@Stores/gameState";
 
 interface GameStateContextValues {
   newGame: typeof gameStateStore.newGame;
+  restartGame: typeof gameStateStore.restartGame;
   nextTurn: typeof gameStateStore.nextTurn;
   addPoints: typeof gameStateStore.addPoints;
   addPenalty: typeof gameStateStore.addPenalty;
@@ -19,6 +20,7 @@ interface GameStateContextValues {
 
 export const GameStateContext = createContext<GameStateContextValues>({
   newGame: () => console.warn("Context not set"),
+  restartGame: () => console.warn("Context not set"),
   nextTurn: () => console.warn("Context not set"),
   addPoints: () => console.warn("Context not set"),
   addPenalty: () => console.warn("Context not set"),
@@ -41,6 +43,7 @@ export const GameStateContextProvider: React.FC<React.PropsWithChildren> = ({
   const value: GameStateContextValues = useMemo(
     () => ({
       newGame: gameStateStore.newGame,
+      restartGame: gameStateStore.restartGame,
       nextTurn: gameStateStore.nextTurn,
       addPoints: gameStateStore.addPoints,
       addPenalty: gameStateStore.addPenalty,

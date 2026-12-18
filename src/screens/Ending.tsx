@@ -8,7 +8,7 @@ import { ScoreBoard } from "@Components/ScoreBoard/ScoreBoard";
 
 export const EndingScreen: React.FC = () => {
   const { t } = useTranslation();
-  const { calculateWinnerAndPoints, goLanding } = useGameStateContext();
+  const { calculateWinnerAndPoints, goLanding, restartGame } = useGameStateContext();
 
   const { player1, player2, winner } = calculateWinnerAndPoints();
 
@@ -42,7 +42,7 @@ export const EndingScreen: React.FC = () => {
         </Text>
 
         {winner !== "tie" && (
-          <Button variant="rotated" color={winner} disabled>
+          <Button variant="diamond" player={winner} disabled>
             <Text variant="body">
               {t("player", { player: winner === "player1" ? 1 : 2 })}
             </Text>
@@ -51,16 +51,12 @@ export const EndingScreen: React.FC = () => {
 
         <ScoreBoard player1={player1} player2={player2} />
 
-        <div style={{ marginTop: "30px" }}>
-          <Button
-            variant="normal"
-            color="gradient"
-            borderOnly
-            onClick={() => goLanding()}
-          >
-            <Text variant="body">
-              {t("newGame")}
-            </Text>
+        <div style={{ display: "flex", gap: "16px", marginTop: "30px" }}>
+          <Button variant="filled" onClick={() => restartGame()}>
+            <Text variant="body">{t("restart")}</Text>
+          </Button>
+          <Button variant="secondary" onClick={() => goLanding()}>
+            <Text variant="body">{t("newGame")}</Text>
           </Button>
         </div>
       </div>

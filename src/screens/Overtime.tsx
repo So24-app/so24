@@ -1,9 +1,9 @@
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@Components/Button/Button";
+import { NoDiceButton } from "@Components/NoDiceButton/NoDiceButton";
 import { Text } from "@Components/Text/Text";
 import { TotalPoints } from "@Components/TotalPoints/TotalPoints";
-import { Icon } from "@Components/Icon/Icon";
 import {
   useGameStateCurrentPlayer,
   useGameStatePlayer1,
@@ -47,46 +47,23 @@ export const OvertimeScreen: React.FC = () => {
           margin: "8px auto",
         }}
       >
-        <Button
-          variant="dice"
-          color="player2"
-          className="-t-r180dg"
+        <NoDiceButton
+          player="player2"
+          on={player2.noDice}
           onClick={() => toggleNoDice("player2")}
-        >
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-            }}
-          >
-            {player2.noDice ? (
-              <Icon icon="die" alt={t("noDice")} width="16px" height="16px" />
-            ) : (
-              <Icon
-                icon="dieDisabled"
-                alt={t("noDice")}
-                width="16px"
-                height="16px"
-              />
-            )}
-            <Text variant="small">
-              {player2.noDice ? t("haveDice") : t("noDice")}
-            </Text>
-          </div>
-        </Button>
+          flipped
+        />
         {currentPlayer == "player2" && (
-          <Button
-            variant="rotated"
-            color={currentPlayer}
-            className="-t-r225dg"
-            onClick={() => nextTurn()}
-            style={{ marginTop: "20px" }}
-          >
-            <Text variant="action">
-              {t("pass")}
-            </Text>
-          </Button>
+          <div style={{ marginTop: "20px" }}>
+            <Button
+              variant="diamond"
+              player={currentPlayer}
+              onClick={() => nextTurn()}
+              flipped
+            >
+              <Text variant="action">{t("pass")}</Text>
+            </Button>
+          </div>
         )}
         <div className="-t-r180dg">
           <TotalPoints points={player2.points} player="player2" />
@@ -154,44 +131,21 @@ export const OvertimeScreen: React.FC = () => {
           margin: "8px auto",
         }}
       >
-        <Button
-          variant="dice"
-          color="player1"
+        <NoDiceButton
+          player="player1"
+          on={player1.noDice}
           onClick={() => toggleNoDice("player1")}
-        >
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-            }}
-          >
-            {player1.noDice ? (
-              <Icon icon="die" alt={t("noDice")} width="16px" height="16px" />
-            ) : (
-              <Icon
-                icon="dieDisabled"
-                alt={t("noDice")}
-                width="16px"
-                height="16px"
-              />
-            )}
-            <Text variant="small">
-              {player1.noDice ? t("haveDice") : t("noDice")}
-            </Text>
-          </div>
-        </Button>
+        />
         {currentPlayer == "player1" && (
-          <Button
-            variant="rotated"
-            color={currentPlayer}
-            onClick={() => nextTurn()}
-            style={{ marginBottom: "20px" }}
-          >
-            <Text variant="action">
-              {t("pass")}
-            </Text>
-          </Button>
+          <div style={{ marginBottom: "20px" }}>
+            <Button
+              variant="diamond"
+              player={currentPlayer}
+              onClick={() => nextTurn()}
+            >
+              <Text variant="action">{t("pass")}</Text>
+            </Button>
+          </div>
         )}
         <TotalPoints points={player1.points} player="player1" />
       </div>

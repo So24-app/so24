@@ -93,7 +93,7 @@ The scoreboard was redesigned on 18 December 2026, so far only on the small winn
 - The timer, Start and Countdown keep an outline on a solid background. The gradient fill comes with its animation in step 3.
 - Position the phone: at least 24px between the instruction and Start.
 - Playing: the last points and undo sit exactly halfway between the timer and the point buttons, on any phone.
-- Point buttons are always square. They grow with the screen width from 48px (320 wide) to at most 64px (400 wide and up), with 12px between them and at least 16px at the sides.
+- Point buttons are always square. They grow with the screen width from 48px (320 wide) to at most 72px (440 wide and up), with 12px between them and at least 16px at the sides.
 - Penalty during play: the digit is centred over the score, with the minus sign to its left.
 - "No dice" when on: the player's light colour, crossed-out die, undo arrow and the label "Undo".
 - "New game" goes to the first screen. "Restart" keeps the same mode and goes to Position the phone.
@@ -197,7 +197,7 @@ Read from Figma on 18 December 2026. The free Figma plan's monthly limit was rea
 - Diamond buttons: 80px square, rotated, 1px border in the player's secondary colour.
 - Timer: 100px square, rotated, 3px border. Fill for step 3, top to bottom: `#CE1787` at -25% to `#0C85C8` at 92%, swapped for Player 2.
 - Filled button: 160 degree gradient, `#217BCD` at 9% to `#CD218A` at 93%.
-- Undo and "No dice" buttons: 48px square. Point buttons: 48 to 64px square. Point buttons have a 2px border, "No dice" 1px.
+- Undo and "No dice" buttons: 48px square. Point buttons: 48 to 72px square. Point buttons have a 2px border, "No dice" 1px.
 - Rectangular buttons: 24px side and 12px top and bottom padding, with a 2px gradient or 1.5px grey border.
 
 **Screens in Figma** (file `4esfmb8glh05RVCG8rHTyG`, 360 x 780 versions; each also has a 320 x 568 version)

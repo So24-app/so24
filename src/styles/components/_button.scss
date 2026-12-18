@@ -1,47 +1,22 @@
-.player-button {
-    height: 62px;
-    padding: 10px 24px;
-}
-
-.dice-button {
-    height: 48px;
-    width: 48px;
-    border: 2px solid $stroke-color;
+.button {
+    flex: none;
+    box-sizing: border-box;
+    border: 0 solid transparent;
     border-radius: 2px;
-}
+    background: $background-light-color;
 
-.player-button,
-.rotated-button {
     &._player1 {
-        border-color: $player1-primary-color;
-        background: $player1-primary-color;
+        --primary: #{$player1-primary-color};
+        --secondary: #{$player1-secondary-color};
     }
 
-    &._default {
-        border-color: $text-color;
-        background: $text-color;
-        color: $background-color;
-        fill: $background-color;
-    }
-    
     &._player2 {
-        border-color: $player2-primary-color;
-        background: $player2-primary-color;
+        --primary: #{$player2-primary-color};
+        --secondary: #{$player2-secondary-color};
     }
 
-    &._border-only {
-        background: $background-color;
-    }
-    
-    &._gradient-border {
-        border-style: solid;
-        border-image-slice: 1;
-        border-width: 3px;
-        border-image-source: $gradient-light;
-    }
-
-    &._disabled {
-        border-color: $disabled-color;
+    &._flipped {
+        transform: rotate(180deg);
     }
 
     &:disabled {
@@ -49,43 +24,117 @@
     }
 }
 
+.button-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-.rotated-button {
-    border: 3px;
-    border-style: solid;
+// Rectangular
+.button._filled,
+.button._gradient,
+.button._secondary,
+.button._tertiary {
+    min-height: 41px;
+    padding: 0 24px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.button._filled {
+    background: $gradient-filled;
+}
+
+.button._gradient {
+    border-width: 2px;
+    background:
+        linear-gradient($background-light-color, $background-light-color) padding-box,
+        $gradient-light border-box;
+}
+
+.button._secondary {
+    border-width: 1.5px;
+    border-color: $grey-color;
+}
+
+.button._tertiary {
+    background: none;
+}
+
+// Diamonds: the square is rotated and its content is rotated back
+.button._diamond,
+.button._timer {
     transform: rotate(45deg);
 
-    &._x-large {
-        height: 100px;
-        width: 100px;
-    }
-
-    &._large {
-        height: 80px;
-        width: 80px;
-    }
-
-    
-    &._medium {
-        height: 48px;
-        width: 48px;
-    }
-
-    & > div {
+    .button-content {
         transform: rotate(-45deg);
+    }
+
+    &._flipped {
+        transform: rotate(225deg);
     }
 }
 
-.button-border {
-    border: 3px;
-    border-style: solid;
-    &._player1 {
-        border-color: $player1-secondary-color;
+.button._diamond {
+    width: 80px;
+    height: 80px;
+    border-width: 1px;
+    border-color: var(--secondary);
+    background: var(--primary);
+    white-space: nowrap;
+}
+
+.button._timer {
+    width: 100px;
+    height: 100px;
+    border-width: 3px;
+    border-color: var(--primary);
+    background: $background-color;
+
+    &:not(._player1, ._player2) {
+        border-image: $gradient-light 1;
     }
 
-    
-    &._player2 {
-        border-color: $player2-secondary-color;
+    // The icon sits above the text, which stays centred in the diamond
+    .button-content {
+        position: relative;
     }
-    
+
+    img {
+        position: absolute;
+        bottom: calc(100% - 8px);
+    }
+}
+
+// Squares
+.button._points {
+    flex: 1 1 0;
+    max-width: 72px;
+    aspect-ratio: 1;
+    border-width: 2px;
+    border-color: var(--secondary);
+}
+
+.button._undo {
+    width: 48px;
+    height: 48px;
+    border-radius: 4px;
+}
+
+.button._no-dice {
+    width: 48px;
+    height: 48px;
+    border-width: 1px;
+    border-color: $stroke-color;
+
+    .button-content {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    &._on {
+        border-color: $grey-color;
+        background: var(--secondary);
+        color: var(--primary); // tinted icons
+    }
 }

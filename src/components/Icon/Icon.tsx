@@ -27,8 +27,17 @@ interface IconProps {
     className?: string;
     height?: string;
     width?: string;
+    tinted?: boolean; // drawn in the current text colour instead of white
 }
 
-export const Icon: React.FC<IconProps> = ({ alt, className, icon, height, width }) => (
-    <img className={className} src={iconMapper[icon]} alt={alt} height={height} width={width} />
-);
+export const Icon: React.FC<IconProps> = ({ alt, className, icon, height, width, tinted }) =>
+    tinted ? (
+        <span
+            className="icon-tinted"
+            role={alt ? 'img' : undefined}
+            aria-label={alt || undefined}
+            style={{ '--icon': `url("${iconMapper[icon]}")`, height, width } as React.CSSProperties}
+        />
+    ) : (
+        <img className={className} src={iconMapper[icon]} alt={alt} height={height} width={width} />
+    );

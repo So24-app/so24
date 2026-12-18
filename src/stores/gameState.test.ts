@@ -263,3 +263,18 @@ describe("ticking", () => {
     expect(ticking()).toMatchObject({ playing: false, currentTime: 0 });
   });
 });
+
+describe("restart", () => {
+  it("starts a fresh game in the same mode", () => {
+    startGame(20);
+    store.addPoints("player1", 5);
+    passUntil("player2", 3);
+    store.restartGame();
+
+    expect(state().screen).toBe("starting");
+    expect(state().timerAmount).toBe(20);
+    expect(state().currentPlayer).toBe("player1");
+    expect(state().player1).toMatchObject({ points: 0, turn: 1 });
+    expect(state().player2).toMatchObject({ points: 0, turn: 0 });
+  });
+});

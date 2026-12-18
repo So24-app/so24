@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@Components/Button/Button";
+import { NoDiceButton } from "@Components/NoDiceButton/NoDiceButton";
 import { Text } from "@Components/Text/Text";
 import { TotalPoints } from "@Components/TotalPoints/TotalPoints";
 import { PointHistory } from "@Components/PointHistory/PointHistory";
@@ -24,6 +25,7 @@ export const GameScreen: React.FC = () => {
   const { value: seconds } = useGameStateCountdown();
   const player1 = useGameStatePlayer1();
   const player2 = useGameStatePlayer2();
+  const { pointHistory } = currentPlayer === "player1" ? player1 : player2;
 
   const passAudioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -56,46 +58,23 @@ export const GameScreen: React.FC = () => {
           margin: "8px auto",
         }}
       >
-        <Button
-          variant="dice"
-          color="player2"
-          className="-t-r180dg"
+        <NoDiceButton
+          player="player2"
+          on={player2.noDice}
           onClick={() => toggleNoDice("player2")}
-        >
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-            }}
-          >
-            {player2.noDice ? (
-              <Icon icon="die" alt={t("noDice")} width="16px" height="16px" />
-            ) : (
-              <Icon
-                icon="dieDisabled"
-                alt={t("noDice")}
-                width="16px"
-                height="16px"
-              />
-            )}
-            <Text variant="small">
-              {player2.noDice ? t("haveDice") : t("noDice")}
-            </Text>
-          </div>
-        </Button>
+          flipped
+        />
         {currentPlayer == "player2" && (
-          <Button
-            variant="rotated"
-            color={currentPlayer}
-            className="-t-r225dg"
-            onClick={() => handlePass()}
-            style={{ marginTop: "20px" }}
-          >
-            <Text variant="action">
-              {t("pass")}
-            </Text>
-          </Button>
+          <div style={{ marginTop: "20px" }}>
+            <Button
+              variant="diamond"
+              player={currentPlayer}
+              onClick={() => handlePass()}
+              flipped
+            >
+              <Text variant="action">{t("pass")}</Text>
+            </Button>
+          </div>
         )}
         <div className="-t-r180dg">
           <TotalPoints points={player2.points} player="player2" />
@@ -134,10 +113,8 @@ export const GameScreen: React.FC = () => {
             }}
           >
             <Button
-              variant="rotated"
-              color={currentPlayer}
-              height="x-large"
-              borderOnly
+              variant="timer"
+              player={currentPlayer}
               onClick={() => stopGame()}
             >
               <Icon icon="pause" alt="Pause" />
@@ -169,38 +146,12 @@ export const GameScreen: React.FC = () => {
               gap: "10px",
             }}
           >
-            <PointHistory
-              pointHistory={
-                currentPlayer === "player1"
-                  ? player1.pointHistory
-                  : player2.pointHistory
-              }
-            />
-            {currentPlayer === "player1"
-              ? player1.pointHistory.length > 0 && (
-                  <Button
-                    height="medium"
-                    style={{ border: "none" }}
-                    variant="normal"
-                    color="transparent"
-                    borderOnly
-                    onClick={() => undoPoints(currentPlayer)}
-                  >
-                    <Icon icon="annul" alt="Annul" />
-                  </Button>
-                )
-              : player2.pointHistory.length > 0 && (
-                  <Button
-                    height="medium"
-                    style={{ border: "none" }}
-                    variant="normal"
-                    color="transparent"
-                    borderOnly
-                    onClick={() => undoPoints(currentPlayer)}
-                  >
-                    <Icon icon="annul" alt="Annul" />
-                  </Button>
-                )}
+            <PointHistory pointHistory={pointHistory} />
+            {pointHistory.length > 0 && (
+              <Button variant="undo" onClick={() => undoPoints(currentPlayer)}>
+                <Icon icon="annul" alt={t("undo")} />
+              </Button>
+            )}
           </div>
         </div>
         <div
@@ -215,26 +166,17 @@ export const GameScreen: React.FC = () => {
             style={{
               display: "flex",
               flexDirection: "row",
-              justifyContent: "space-around",
-              width: "95%",
-              margin: "0 auto",
+              justifyContent: "center",
+              gap: "12px",
+              padding: "0 16px",
             }}
           >
             {/** POINTS BUTTONS */}
             {Array.from({ length: 5 }, (_, i) => (
               <Button
                 key={i}
-                height="medium"
-                style={{
-                  width: "48px",
-                  height: "48px",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-                variant="normal"
-                color={currentPlayer}
-                borderOnly
+                variant="points"
+                player={currentPlayer}
                 onClick={() => addPoints(currentPlayer, i + 1)}
               >
                 <Text variant="points">
@@ -255,44 +197,21 @@ export const GameScreen: React.FC = () => {
           margin: "8px auto",
         }}
       >
-        <Button
-          variant="dice"
-          color="player1"
+        <NoDiceButton
+          player="player1"
+          on={player1.noDice}
           onClick={() => toggleNoDice("player1")}
-        >
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-            }}
-          >
-            {player1.noDice ? (
-              <Icon icon="die" alt={t("noDice")} width="16px" height="16px" />
-            ) : (
-              <Icon
-                icon="dieDisabled"
-                alt={t("noDice")}
-                width="16px"
-                height="16px"
-              />
-            )}
-            <Text variant="small">
-              {player1.noDice ? t("haveDice") : t("noDice")}
-            </Text>
-          </div>
-        </Button>
+        />
         {currentPlayer == "player1" && (
-          <Button
-            variant="rotated"
-            color={currentPlayer}
-            onClick={() => handlePass()}
-            style={{ marginBottom: "20px" }}
-          >
-            <Text variant="action">
-              {t("pass")}
-            </Text>
-          </Button>
+          <div style={{ marginBottom: "20px" }}>
+            <Button
+              variant="diamond"
+              player={currentPlayer}
+              onClick={() => handlePass()}
+            >
+              <Text variant="action">{t("pass")}</Text>
+            </Button>
+          </div>
         )}
         <TotalPoints points={player1.points} player="player1" />
       </div>

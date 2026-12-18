@@ -30,7 +30,9 @@ export const ScoreBoard: React.FC<ScoreBoardProps> = ({ player1, player2 }) => {
       }}
     >
       <FinalScore points={player1.totalPoints} player="player1" />
-      <Icon icon="die" alt="So24 Logo" height="41px" width="41px" />
+      <div style={{ marginBottom: "16px" }}>
+        <Icon icon="die" alt="So24 Logo" height="41px" width="41px" />
+      </div>
       <FinalScore points={player2.totalPoints} player="player2" />
 
       <Score points={player1.points} />
@@ -61,6 +63,7 @@ const FinalScore: React.FC<{ points: number; player: Player }> = ({
         flexDirection: "column",
         textAlign: "center",
         whiteSpace: "nowrap",
+        marginBottom: "16px",
       }}
     >
       <Text variant="points" color={points < 0 ? "penalty" : "text"}>

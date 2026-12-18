@@ -233,6 +233,10 @@ export const gameStateStore = {
     gameState.currentPlayer = "player1";
     emitChange("countdown", "players", "screen", "currentPlayer");
   },
+  // New game with the same mode
+  restartGame() {
+    gameStateStore.newGame(gameState.timerAmount);
+  },
   nextTurn() {
     stopTicking();
     gameState[gameState.currentPlayer].pointHistory = [];

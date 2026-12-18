@@ -18,7 +18,7 @@ export type TextVariant =
   | "small"
   | "turn-label";
 
-type TextColor = "text" | "grey" | "player1" | "player2" | "penalty";
+type TextColor = "text" | "background" | "grey" | "player1" | "player2" | "penalty";
 
 interface TextProps {
   variant: TextVariant;
@@ -27,6 +27,7 @@ interface TextProps {
 
 const colorClasses: Record<TextColor, string> = {
   text: "-c-text",
+  background: "-c-background",
   grey: "-c-grey",
   player1: "-c-player1-secondary",
   player2: "-c-player2-secondary",
