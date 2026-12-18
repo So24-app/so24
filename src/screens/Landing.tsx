@@ -11,68 +11,22 @@ export const LandingScreen: React.FC = () => {
   const { newGame } = useGameStateContext();
 
   return (
-    <div className="-h-100vh">
-      <div
-        className="-font-logo -fs-logo"
-        style={{
-          position: "absolute",
-          top: "calc(20% - 36px)",
-          left: "calc(50% - 36px)",
-        }}
-      >
-        {t("title")}
-      </div>
-
-      <div
-        style={{
-          position: "absolute",
-          top: "calc(30% - 30px)",
-          left: "calc(50% - 30px)",
-        }}
-      >
+    <div className="screen _centered" style={{ gap: "64px" }}>
+      <div className="-df -dcol -a-ctr" style={{ gap: "16px" }}>
+        <div className="-font-logo -fs-logo">{t("title")}</div>
         <Icon icon="die" alt="So24 Logo" height="60px" width="60px" />
       </div>
-      <div
-        style={{
-          position: "absolute",
-          top: "calc(60% - 67px)",
-          width: "100%",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "16px",
-            width: "fit-content",
-            margin: "0 auto",
-          }}
-        >
-          <Button
-            variant="gradient"
-            onClick={() => newGame(40)}
-          >
-            <Text variant="body">
-              {t("tactical")}
-            </Text>
-          </Button>
-          <Button
-            variant="gradient"
-            onClick={() => newGame(30)}
-          >
-            <Text variant="body">
-              {t("standard")}
-            </Text>
-          </Button>
-          <Button
-            variant="gradient"
-            onClick={() => newGame(20)}
-          >
-            <Text variant="body">
-              {t("frenetic")}
-            </Text>
-          </Button>
-        </div>
+
+      <div className="button-stack">
+        <Button variant="gradient" onClick={() => newGame(40)}>
+          <Text variant="body">{t("tactical")}</Text>
+        </Button>
+        <Button variant="gradient" onClick={() => newGame(30)}>
+          <Text variant="body">{t("standard")}</Text>
+        </Button>
+        <Button variant="gradient" onClick={() => newGame(20)}>
+          <Text variant="body">{t("frenetic")}</Text>
+        </Button>
       </div>
       <Background />
     </div>

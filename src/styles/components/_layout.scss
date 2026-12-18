@@ -1,0 +1,48 @@
+// A full-height screen, with its content in a column
+.screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    height: 100vh;
+    height: 100dvh; // leaves out the browser's address bar on phones
+    padding: 8px 16px;
+
+    &._centered {
+        justify-content: center;
+    }
+}
+
+// Takes the space left between the top and bottom of a screen
+.screen-middle {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+}
+
+// Equal space above and below what sits between two of these
+.screen-half {
+    display: flex;
+    flex: 1 1 0;
+    align-items: flex-end;
+}
+
+// Buttons stacked at the width of the widest one
+.button-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+}
+
+// Room for the corners of a rotated button, which layout ignores: side * (√2 - 1) / 2
+.diamond-space {
+    padding: 16.5px;
+
+    &._timer {
+        padding: 20.7px;
+    }
+}

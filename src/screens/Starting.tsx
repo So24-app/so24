@@ -8,75 +8,72 @@ import { useGameStateContext } from "@Hooks/useGameStateContext";
 import { useGameStateCountdown } from "@Hooks/useGameStateStore";
 
 export const StartingScreen: React.FC = () => {
+  const { progress, paused } = useGameStateCountdown();
+
+  return progress === 100 && paused ? <PositionPhone /> : <Countdown />;
+};
+
+const PositionPhone: React.FC = () => {
   const { t } = useTranslation();
-  const {
-    startPreGameCountdown,
-    pausePreGameCountdown,
-    resumePreGameCountdown,
-  } = useGameStateContext();
-  const { progress, paused, value: seconds } = useGameStateCountdown();
+  const { startPreGameCountdown } = useGameStateContext();
 
   return (
-    <div className="-df -dcol -j-spb -h-100vh" style={{ alignItems: "center" }}>
-      {progress === 100 && paused && (
-        <div style={{ marginTop: "20px" }}>
-          <Button variant="diamond" player="player2" flipped disabled>
-            <Text variant="body">{t("player", { player: 2 })}</Text>
-          </Button>
-        </div>
-      )}
-
-      {progress === 100 && paused && (
-        <div
-          style={{
-            top: "calc(27% - 12px)",
-            position: "absolute",
-            width: "80vw",
-            textAlign: "center",
-          }}
-        >
-          <Text variant="instruction">
-            {t("position")}
-          </Text>
-        </div>
-      )}
-      {progress === 100 && paused && (
-        <Button
-          variant="timer"
-          onClick={() => startPreGameCountdown()}
-        >
-          <Icon icon="play" alt="Play" />
-          <Text variant="start">
-            {t("start")}
-          </Text>
+    <div className="screen">
+      <div className="diamond-space">
+        <Button variant="diamond" player="player2" flipped disabled>
+          <Text variant="body">{t("player", { player: 2 })}</Text>
         </Button>
-      )}
-      {(progress < 100 || !paused) && (
-        <div style={{ margin: "auto 0" }}>
-          <Button
-            variant="timer"
-            onClick={() =>
-              paused ? resumePreGameCountdown() : pausePreGameCountdown()
-            }
+      </div>
+      <div className="screen-middle">
+        <div className="screen-half">
+          <div
+            style={{
+              maxWidth: "213px",
+              paddingBottom: "28px",
+              textAlign: "center",
+            }}
           >
-            {paused ? (
-              <Icon icon="play" alt="Play" />
-            ) : (
-              <Icon icon="pause" alt="Pause" />
-            )}
-            <Text variant="timer">{seconds.toString()}</Text>
+            <Text variant="instruction">{t("position")}</Text>
+          </div>
+        </div>
+        <div className="diamond-space _timer">
+          <Button variant="timer" onClick={() => startPreGameCountdown()}>
+            <Icon icon="play" alt="Play" />
+            <Text variant="start">{t("start")}</Text>
           </Button>
         </div>
-      )}
+        <div className="screen-half" />
+      </div>
+      <div className="diamond-space">
+        <Button variant="diamond" player="player1" disabled>
+          <Text variant="body">{t("player", { player: 1 })}</Text>
+        </Button>
+      </div>
+      <Background />
+    </div>
+  );
+};
 
-      {progress === 100 && paused && (
-        <div style={{ marginBottom: "20px" }}>
-          <Button variant="diamond" player="player1" disabled>
-            <Text variant="body">{t("player", { player: 1 })}</Text>
-          </Button>
-        </div>
-      )}
+const Countdown: React.FC = () => {
+  const { pausePreGameCountdown, resumePreGameCountdown } =
+    useGameStateContext();
+  const { paused, value: seconds } = useGameStateCountdown();
 
+  return (
+    <div className="screen _centered">
+      <Button
+        variant="timer"
+        onClick={() =>
+          paused ? resumePreGameCountdown() : pausePreGameCountdown()
+        }
+      >
+        {paused ? (
+          <Icon icon="play" alt="Play" />
+        ) : (
+          <Icon icon="pause" alt="Pause" />
+        )}
+        <Text variant="timer">{seconds.toString()}</Text>
+      </Button>
       <Background />
     </div>
   );
