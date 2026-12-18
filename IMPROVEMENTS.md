@@ -8,10 +8,8 @@ This file is where we agree what to improve before any code changes. Items 1 to 
 
 **Where we are (18 December 2026)**
 - The live app has been played through and compared with the Figma design.
-- Step 1 is built on the branch `feat/step-1-fixes`, made from `docs/improvements-plan`. It is not live yet.
-- Step 2 is built on the branch `feat/step-2-design-cleanup`, made from `feat/step-1-fixes`. It is not live yet either.
-- The owner reviewed both steps on 18 December 2026. Nothing has been tried on a real phone yet.
-- Next: step 3, on a new branch made from `feat/step-2-design-cleanup`. Read "Notes for step 3" first.
+- Steps 1 and 2 were reviewed by the owner and released on 18 December 2026. They are on `main` and on the live site.
+- Next: step 3, on a new branch made from `main`. Read "Notes for step 3" first.
 
 **How we work**
 - Agree on an item here before changing code, and build one step at a time.
@@ -26,18 +24,18 @@ This file is where we agree what to improve before any code changes. Items 1 to 
 
 ## Game rules: do not change
 
-Confirmed by the owner on 18 December 2026. The live app already works this way, except for the tie (item 1) and one penalty case (item 10), both fixed in step 1.
+Confirmed by the owner on 18 December 2026. The live app works this way. The tie (item 1) and one penalty case (item 10) were fixed in step 1.
 
 - **No dice** is not a penalty in itself. Once a player taps it and passes, the other player keeps playing turn after turn.
 - **Extra turns** cost the player who keeps playing: 1 point in total after one extra turn, 3 after two, 5 after three, and so on.
 - **The game ends** when both players have tapped "No dice", or when everyone still playing has finished their 24th turn.
-- **A tie** is when the final scores, after penalties, are equal. The final screen should say "Tie". Today it shows Player 2 as the winner.
+- **A tie** is when the final scores, after penalties, are equal. The final screen says "Tie".
 
 ## Proposed order
 
-### Step 1: Fixes (done, not live yet)
+### Step 1: Fixes (done and live)
 
-"Now" below describes the live app, before these fixes.
+"Now" below describes the app before these fixes.
 
 **1. Tie screen**
 - Now: equal scores show "WINNER, Player 2".
@@ -64,9 +62,9 @@ Confirmed by the owner on 18 December 2026. The live app already works this way,
 - The ticking length per mode is `tickingSeconds` in `src/stores/gameState.ts`. The rule tests are in `src/stores/gameState.test.ts`, and should keep passing unchanged through step 2.
 - Still to check: listen to the ticking on a real phone. The tie screen's spacing matches the step 2 mockup, but was not compared with Figma itself.
 
-### Step 2: Design clean-up (done, not live yet)
+### Step 2: Design clean-up (done and live)
 
-"Now" and "Live app" below describe the live app, before this step.
+"Now" and "Live app" below describe the app before this step.
 
 Already done in step 1: the new scoreboard (labels and numbers) on the winner and tie screens, their 40 SemiBold title, and loading the SemiBold font. The owner also asked for the content of both screens to be centred vertically, so keep that even where Figma differs.
 
@@ -132,7 +130,7 @@ The scoreboard was redesigned on 18 December 2026, so far only on the small winn
 - No animation exists yet, and nothing checks whether the player has turned off motion on their device.
 
 **6. "No dice" button**
-- Live app: after tapping, the label changes to "Have dice", which reads like a status instead of an action.
+- Before step 2: after tapping, the label changed to "Have dice", which read like a status instead of an action.
 - Design: off is navy with a crossed-out die and "No dice". On is filled with the player's light colour, with the crossed-out die, an undo arrow and the label "Annull".
 - Wording: "Undo", not "Annull" (see Q3). The new look was built in step 2.
 - Done when: both players can tell at a glance who is out of dice.
