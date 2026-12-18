@@ -35,6 +35,90 @@
     height: 88vh;
 }
 
+// Winner: behind the content, in front of the background
+.confetti {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: reduce) {
+        display: none;
+    }
+}
+
+// The path moves a piece sideways and the piece moves itself up and down. Together they
+// make a curve: fast out of the side, slowing down in the air, then falling.
+.confetti-path {
+    position: absolute;
+    top: 70%;
+    animation: confetti-across var(--duration) var(--delay) cubic-bezier(0.1, 0.7, 0.3, 1) both;
+}
+
+.confetti-piece {
+    display: block;
+    width: var(--width);
+    height: var(--height);
+    animation:
+        confetti-up-and-down var(--duration) var(--delay) both,
+        confetti-turn var(--duration) var(--delay) linear both;
+
+    &:not(._streamer) {
+        background: currentColor;
+    }
+
+    &._circle {
+        border-radius: 50%;
+    }
+
+    &._square,
+    &._rectangle {
+        border-radius: 1px;
+    }
+
+    &._diamond {
+        clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    }
+
+    // A curly paper ribbon
+    &._streamer {
+        overflow: visible;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 3px;
+        stroke-linecap: round;
+    }
+}
+
+@keyframes confetti-across {
+    to {
+        transform: translateX(var(--across));
+    }
+}
+
+@keyframes confetti-up-and-down {
+    from {
+        animation-timing-function: cubic-bezier(0.1, 0.7, 0.4, 1);
+    }
+
+    30% {
+        translate: 0 var(--rise);
+        animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.8);
+    }
+
+    // Below the bottom of the screen
+    to {
+        translate: 0 40vh;
+    }
+}
+
+@keyframes confetti-turn {
+    to {
+        transform: rotate(var(--turn)) rotateX(var(--turn));
+    }
+}
+
 // First screen: the title and the die
 .logo {
     display: flex;
@@ -204,7 +288,7 @@
 }
 
 // Keeps its height when there are no points yet, or only one tap. Undo hangs to the right
-// of the total, and stays in place when the total gets wider.
+// of the last points, in a fixed place.
 .last-points {
     display: flex;
     position: relative;

@@ -9,7 +9,8 @@ This file is where we agree what to improve before any code changes. Items 1 to 
 **Where we are (18 December 2026)**
 - The live app has been played through and compared with the Figma design.
 - Steps 1 and 2 were reviewed by the owner and released on 18 December 2026. They are on `main` and on the live site.
-- Now: step 3, on the branch `feat/step-3-clearer-play`. The choices are under "Decided with the owner on the step 3 mockup".
+- Step 3 was reviewed by the owner and is on `main`, but not on the live site yet.
+- Next: release step 3 when the owner asks, then step 4.
 
 **How we work**
 - Agree on an item here before changing code, and build one step at a time.
@@ -117,32 +118,32 @@ The scoreboard was redesigned on 18 December 2026, so far only on the small winn
 - On a 320 x 480 screen, smaller than the smallest target, Position the phone is too tight. Left as it is.
 - Still to check on a real phone: that the buttons on Winner and Tie stay clear of the browser's address bar.
 
-### Step 3: Clearer play
+### Step 3: Clearer play (built, not released)
 
 **Decided with the owner on the step 3 mockup (18 December 2026).** These win over Figma and the notes below.
 - Gradient borders: the colours flow around the button, on the three mode buttons, Start and the 3 second countdown.
 - Timer during play: the border and the fill are blue towards Player 2 and pink towards Player 1, on both players' turns. The fill runs out like an hourglass, towards the player whose turn it is, so it ends in their own colour. The border stays.
 - Adding points: a "+X" with the points of that tap appears above the player's score, flies up, shrinks and disappears, with a short sound like picking up an item in a video game: two quick rising notes ("Video game pick-up" in the mockup). The score changes at once. Undo has no sound.
-- Points added this turn: the total in the middle, with the taps under it ("+8", then "5 + 3"). A single tap shows only the total. When there is no more room, the oldest taps become "…".
-- Confetti in the winner's primary colour when the match ends. None on a tie.
+- Points added this turn: the last points added in the middle, with all the taps under it ("+3", then "5 + 3"), and no total. A single tap shows no list. The owner first chose a total and changed it after seeing it in the app. When there is no more room, the oldest taps become "…".
+- Confetti when the match ends, none on a tie. It is based on the winner's primary colour, with close shades from dark to nearly white (orange tones for pink, turquoise and violet for blue). It bursts from outside both sides of the screen, up and inwards, as if two people set it off, and then falls. The pieces are curly streamers, circles, squares, diamonds and rectangles.
 - No mute button.
 - No "out of dice" message: the "No dice" button from step 2 is enough (item 6).
 - With motion turned off on the device: the borders stand still, there is no confetti, "+X" fades without flying, and the timer empties once a second.
 
-**Notes for step 3**
-- Colours are in `src/styles/variables/_colors.scss` and text styles in `src/styles/variables/_fonts.scss`. Button types are in `src/styles/components/_button.scss` and layout in `src/styles/components/_layout.scss`. Screens have no styles of their own, so add new ones there.
-- Playing and "TIME'S UP!" share `src/components/PlayLayout/PlayLayout.tsx` and `src/components/PlayerCorners/PlayerCorners.tsx`. A change to the corners or Pass shows on both, and so does the penalty.
-- Timer fill: the timer is the `timer` button type. It is a rotated square whose content is rotated back, so a fill that goes down the screen has to allow for the 45 degrees. The time left, from 100 to 0, is `countdown.progress` in `src/stores/gameState.ts`, updated every 100 ms.
-- Start and Countdown use two background layers: solid inside, gradient for the outline. A fill has to sit between them.
-- Player 2's side is rotated 180 degrees as a whole, so animations there are already the right way round for Player 2.
-- Points this turn: `pointHistory` already holds every tap of the turn, but `src/components/PointHistory/PointHistory.tsx` shows only the last one. Undo hangs to the right of it, so check that a longer text fits at 320px.
-- The new "No dice" look from item 6 is already built. What is left is to check that both players can tell at a glance who is out of dice.
-- No animation exists yet, and nothing checks whether the player has turned off motion on their device.
+**Notes from building step 3**
+- Styles: the flowing border and the timer are in `src/styles/components/_button.scss`, the flying points and confetti in `src/styles/components/_layout.scss`. Everything is animated with CSS transforms, so it doesn't wait for the app's code.
+- Flowing border: a disc of colour turns behind a solid inside, once every 4 seconds.
+- Timer: the button itself has the gradient, and `.timer-empty` covers it as time runs out. Player 2's middle is rotated as a whole, so "towards the player" is always down.
+- Flying points: `src/components/FlyingPoints/FlyingPoints.tsx`. Taps from before a pause don't fly again.
+- The points sound is made in the browser, in `src/sounds/pointsSound.ts`, so there is no sound file.
+- Points added this turn: at most 10 taps are shown, which is what fits at 320px. Undo has a fixed place, so it doesn't move while tapping it. The last points and the taps are centred together between the timer and the point buttons, so the point buttons sit slightly lower than in step 2.
+- At 320 x 568 with a penalty showing, "+X" passes in front of the "5" button for a moment. It doesn't block taps.
+- Still to check on a real phone: that the animations are smooth. On an iPhone, silent mode probably mutes the points sound.
 
 **6. "No dice" button**
 - Before step 2: after tapping, the label changed to "Have dice", which read like a status instead of an action.
 - Design: off is navy with a crossed-out die and "No dice". On is filled with the player's light colour, with the crossed-out die, an undo arrow and the label "Annull".
-- Wording: "Undo", not "Annull" (see Q3). The new look was built in step 2.
+- Wording: "Undo", not "Annull" (see Q3). The new look was built in step 2, and the owner decided in step 3 that it needs nothing more.
 - Done when: both players can tell at a glance who is out of dice.
 
 **9. Feedback when adding points**

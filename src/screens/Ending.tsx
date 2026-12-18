@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Background } from "@Components/Background/Background";
+import { Confetti } from "@Components/Confetti/Confetti";
 import { Button } from "@Components/Button/Button";
 import { Text } from "@Components/Text/Text";
 import { useGameStateContext } from "@Hooks/useGameStateContext";
@@ -50,6 +51,7 @@ export const EndingScreen: React.FC = () => {
         </Button>
       </div>
       <Background />
+      {winner !== "tie" && <Confetti player={winner} />}
     </div>
   );
 };
