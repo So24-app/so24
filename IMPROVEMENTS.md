@@ -9,7 +9,7 @@ This file is where we agree what to improve before any code changes. Items 1 to 
 **Where we are (18 December 2026)**
 - The live app has been played through and compared with the Figma design.
 - Steps 1 and 2 were reviewed by the owner and released on 18 December 2026. They are on `main` and on the live site.
-- Next: step 3, on a new branch made from `main`. Read "Notes for step 3" first.
+- Now: step 3, on the branch `feat/step-3-clearer-play`. The choices are under "Decided with the owner on the step 3 mockup".
 
 **How we work**
 - Agree on an item here before changing code, and build one step at a time.
@@ -119,6 +119,16 @@ The scoreboard was redesigned on 18 December 2026, so far only on the small winn
 
 ### Step 3: Clearer play
 
+**Decided with the owner on the step 3 mockup (18 December 2026).** These win over Figma and the notes below.
+- Gradient borders: the colours flow around the button, on the three mode buttons, Start and the 3 second countdown.
+- Timer during play: the border and the fill are blue towards Player 2 and pink towards Player 1, on both players' turns. The fill runs out like an hourglass, towards the player whose turn it is, so it ends in their own colour. The border stays.
+- Adding points: a "+X" with the points of that tap appears above the player's score, flies up, shrinks and disappears, with a short sound like picking up an item in a video game: two quick rising notes ("Video game pick-up" in the mockup). The score changes at once. Undo has no sound.
+- Points added this turn: the total in the middle, with the taps under it ("+8", then "5 + 3"). A single tap shows only the total. When there is no more room, the oldest taps become "…".
+- Confetti in the winner's primary colour when the match ends. None on a tie.
+- No mute button.
+- No "out of dice" message: the "No dice" button from step 2 is enough (item 6).
+- With motion turned off on the device: the borders stand still, there is no confetti, "+X" fades without flying, and the timer empties once a second.
+
 **Notes for step 3**
 - Colours are in `src/styles/variables/_colors.scss` and text styles in `src/styles/variables/_fonts.scss`. Button types are in `src/styles/components/_button.scss` and layout in `src/styles/components/_layout.scss`. Screens have no styles of their own, so add new ones there.
 - Playing and "TIME'S UP!" share `src/components/PlayLayout/PlayLayout.tsx` and `src/components/PlayerCorners/PlayerCorners.tsx`. A change to the corners or Pass shows on both, and so does the penalty.
@@ -167,11 +177,11 @@ Answered by the owner on 18 December 2026:
 - **Q1.** Fix the unfair penalty in item 10? Yes. Penalties only count extra turns, and there is none when both players run out in the same turn number.
 - **Q2.** How long should the ticking last? 8 seconds in Tactical, 5 in Standard and Frenetic. It pauses with the game and stops when the turn is passed.
 - **Q3.** On the "No dice" button, "Undo" instead of "Annull"? Yes.
+- **Q5.** With more sounds being added, do we want a mute button? No.
 - The modes are renamed: Easy is now Tactical, and Hard is now Frenetic.
 
 Needed later:
 - **Q4.** The Figma logo uses the font Agency FB and the app uses Agdasima, a similar free font. Keep Agdasima?
-- **Q5.** With more sounds being added, do we want a mute button?
 - **Q6.** Which of the "Not decided yet" items do we want?
 
 ## Design reference
@@ -217,7 +227,7 @@ Read from Figma on 18 December 2026. The free Figma plan's monthly limit was rea
 
 - Screen edges: 16px at the sides. 8px top and bottom, or 32px on the end screens.
 - Diamond buttons: 80px square, rotated, 1px border in the player's secondary colour.
-- Timer: 100px square, rotated, 3px border. Fill for step 3, top to bottom: `#CE1787` at -25% to `#0C85C8` at 92%, swapped for Player 2.
+- Timer: 100px square, rotated, 3px border. In Figma it fills top to bottom with `#CE1787` at -25% to `#0C85C8` at 92%, swapped for Player 2. The owner chose other colours in step 3.
 - Filled button: 160 degree gradient, `#217BCD` at 9% to `#CD218A` at 93%.
 - Light gradient (button borders, Start and Countdown): left to right, `#3DADDC` to `#FF59BF`.
 - Undo button: 48px square. "No dice" button: 56px square (48px in Figma, but the owner asked for a bigger one). Point buttons: 48 to 72px square. Point buttons have a 2px border, "No dice" 1px.

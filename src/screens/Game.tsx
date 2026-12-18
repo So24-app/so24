@@ -18,7 +18,7 @@ export const GameScreen: React.FC = () => {
   const { t } = useTranslation();
   const currentPlayer = useGameStateCurrentPlayer();
   const { addPoints, undoPoints, stopGame, nextTurn } = useGameStateContext();
-  const { value: seconds } = useGameStateCountdown();
+  const { value: seconds, startingValue, progress } = useGameStateCountdown();
   const player1 = useGameStatePlayer1();
   const player2 = useGameStatePlayer2();
   const { pointHistory } = currentPlayer === "player1" ? player1 : player2;
@@ -49,6 +49,8 @@ export const GameScreen: React.FC = () => {
         <Button
           variant="timer"
           player={currentPlayer}
+          timeLeft={progress}
+          timeLeftInSteps={(seconds / startingValue) * 100}
           onClick={() => stopGame()}
         >
           <Icon icon="pause" alt="Pause" />

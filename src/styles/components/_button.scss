@@ -8,11 +8,13 @@
     &._player1 {
         --primary: #{$player1-primary-color};
         --secondary: #{$player1-secondary-color};
+        --opponent: #{$player2-primary-color};
     }
 
     &._player2 {
         --primary: #{$player2-primary-color};
         --secondary: #{$player2-secondary-color};
+        --opponent: #{$player1-primary-color};
     }
 
     &._flipped {
@@ -45,11 +47,58 @@
     background: $gradient-filled;
 }
 
+// A gradient border whose colours flow around the button: a disc of colour turns behind
+// a solid inside. Only a transform is animated, which keeps it smooth on phones.
+@mixin flowing-border($width, $inside, $button-angle: 0deg) {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    &::before,
+    &::after {
+        position: absolute;
+        z-index: -1;
+        content: "";
+    }
+
+    // Blue on the left and pink on the right when it stands still
+    &::before {
+        top: 50%;
+        left: 50%;
+        width: 200px; // more than the diagonal of the largest button
+        height: 200px;
+        margin: -100px;
+        background: conic-gradient(
+            from 90deg - $button-angle,
+            $gradient-light-end,
+            $gradient-light-start 50%,
+            $gradient-light-end
+        );
+    }
+
+    &::after {
+        inset: $width;
+        border-radius: 2px;
+        background: $inside;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &::before {
+            animation: flow 4s linear infinite;
+        }
+    }
+}
+
+@keyframes flow {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 .button._gradient {
-    border-width: 2px;
-    background:
-        linear-gradient($background-light-color, $background-light-color) padding-box,
-        $gradient-light border-box;
+    @include flowing-border(2px, $background-light-color);
+
+    padding: 0 26px;
 }
 
 .button._secondary {
@@ -87,15 +136,16 @@
 .button._timer {
     width: 100px;
     height: 100px;
-    border-width: 3px;
-    border-color: var(--primary);
-    background: $background-color;
 
     &:not(._player1, ._player2) {
-        border-color: transparent;
-        background:
-            linear-gradient($background-color, $background-color) padding-box,
-            $gradient-light border-box;
+        @include flowing-border(3px, $background-color, 45deg);
+    }
+
+    // The opponent's colour is always on their side of the phone
+    &._player1,
+    &._player2 {
+        position: relative;
+        background: linear-gradient(135deg, var(--opponent) 15%, var(--primary) 85%);
     }
 
     // The icon sits above the text, which stays centred in the diamond
@@ -106,6 +156,34 @@
     img {
         position: absolute;
         bottom: calc(100% - 8px);
+    }
+}
+
+// Covers the timer's colours from the top as time runs out, except for its 3px border.
+// The cover is as high as the diamond, and turned back so that it moves straight down.
+.timer-empty {
+    position: absolute;
+    inset: 3px;
+    overflow: hidden;
+
+    &::before {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 134px;
+        height: 134px;
+        margin: -67px;
+        transform: rotate(-45deg) translateY(calc(-1 * var(--left)));
+        transition: transform 0.1s linear; // the time left changes every 100 ms
+        background: $background-color;
+        content: "";
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::before {
+            transform: rotate(-45deg) translateY(calc(-1 * var(--left-in-steps)));
+            transition: none;
+        }
     }
 }
 

@@ -18,9 +18,17 @@ interface PlayerButtonProps extends SharedButtonProps {
   player: Player;
 }
 
+// Without a player: the gradient border that flows around the button
 interface TimerButtonProps extends SharedButtonProps {
   variant: "timer";
-  player?: Player; // without a player, the border is the gradient
+  player?: undefined;
+}
+
+interface PlayTimerButtonProps extends SharedButtonProps {
+  variant: "timer";
+  player: Player;
+  timeLeft: number; // from 100 to 0
+  timeLeftInSteps: number; // the same, once a second, for people who turned off motion
 }
 
 interface UndoButtonProps extends SharedButtonProps {
@@ -37,6 +45,7 @@ export type ButtonProps =
   | RectangularButtonProps
   | PlayerButtonProps
   | TimerButtonProps
+  | PlayTimerButtonProps
   | UndoButtonProps
   | NoDiceButtonProps;
 
@@ -55,6 +64,17 @@ export const Button: React.FC<React.PropsWithChildren<ButtonProps>> = (
     onClick={props.onClick}
     disabled={props.disabled}
   >
+    {"timeLeft" in props && (
+      <span
+        className="timer-empty"
+        style={
+          {
+            "--left": `${props.timeLeft}%`,
+            "--left-in-steps": `${props.timeLeftInSteps}%`,
+          } as React.CSSProperties
+        }
+      />
+    )}
     <span className="button-content">{props.children}</span>
   </button>
 );
