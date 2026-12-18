@@ -9,7 +9,6 @@
     "paths": {
       "@Components/*": ["./src/components/*"],
       "@Contexts/*": ["./src/contexts/*"],
-      "@Foundations/*": ["./src/foundations/*"],
       "@Hooks/*": ["./src/hooks/*"],
       "@Icons/*": ["./src/icons/*"],
       "@Screens/*": ["src/screens/*"],

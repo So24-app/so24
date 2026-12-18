@@ -16,10 +16,10 @@ export const TotalPoints: React.FC<TotalPointsProps> = ({ points, player }) => (
       width: "50px",
     }}
   >
-    <Text color={points < 0 ? "penalty" : "text"} size="l" weight="regular">
+    <Text variant="score" color={points < 0 ? "penalty" : "text"}>
       {points}
     </Text>
-    <Text color={player} size="m" weight="regular">
+    <Text variant="label" color={player}>
       Score
     </Text>
   </div>

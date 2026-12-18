@@ -82,12 +82,24 @@ The owner prefers the original final score row: the number with a coloured label
 | Top corners (opponent) | "No dice" left, score right | Score left, "No dice" right, so each player sees the same layout |
 | Undo | Small plain arrow | 48px button |
 | Penalties during play | Not shown until the end | Shown in red above the score |
-| "No dice" on TIME'S UP! | Can be tapped | Disabled |
 | Winner screen labels | "Score" and "Points" | "Final score" and "Score" |
 | Winner screen numbers | Plain score, and "- 0" when there is no penalty | White score with a plus ("+13"), red penalty with a minus ("-3"), white dash when there is none |
-| "New game" after a match | Goes to the first screen | Goes to "Position the phone", keeping the same difficulty |
 
 The scoreboard was redesigned on 18 December 2026, so far only on the small winner screen (`1321:5754`). The large winner screen and both tie screens still show the old one. Unless told otherwise, use the new one everywhere.
+
+**Decided with the owner on the step 2 mockup (18 December 2026).** These win over Figma and the table above.
+- Every button and player name is Regular, except "Pass", which is Medium.
+- "TIME'S UP!" and its message keep their current size and weight (48 and 24 Regular). "No dice" stays tappable there for both players, because disabling it would change some scores.
+- The timer, Start and Countdown keep an outline on a solid background. The gradient fill comes with its animation in step 3.
+- Position the phone: at least 24px between the instruction and Start.
+- Playing: the last points and undo sit exactly halfway between the timer and the point buttons, on any phone.
+- Point buttons are always square. They grow with the screen width from 48px (320 wide) to at most 64px (400 wide and up), with 12px between them and at least 16px at the sides.
+- Penalty during play: the digit is centred over the score, with the minus sign to its left.
+- "No dice" when on: the player's light colour, crossed-out die, undo arrow and the label "Undo".
+- "New game" goes to the first screen. "Restart" keeps the same mode and goes to Position the phone.
+- Pause, in order: Continue (gradient fill), New game (grey border), Restart (no border).
+- Winner and Tie: Restart (gradient fill) and New game (grey border) side by side, and 16px more space under the final score row.
+- Playing and TIME'S UP! share the code for the corners and the Pass button.
 
 **4. Cleaner Text and Button components**
 - Now: every Text has to spell out its size, weight and colour. Button mixes shape, colour and border options, and screens override it with their own styles.
@@ -102,7 +114,7 @@ The scoreboard was redesigned on 18 December 2026, so far only on the small winn
 **6. "No dice" button**
 - Now: after tapping, the label changes to "Have dice", which reads like a status instead of an action.
 - Design: off is navy with a crossed-out die and "No dice". On is filled with the player's light colour, with the crossed-out die, an undo arrow and the label "Annull".
-- Wording: "Annull" isn't an English word. "Undo" is suggested instead (see Q3).
+- Wording: "Undo", not "Annull" (see Q3). The new look is part of step 2.
 - Done when: both players can tell at a glance who is out of dice.
 
 **9. Feedback when adding points**
@@ -137,17 +149,17 @@ Found in the first review, and not on the owner's list.
 Answered by the owner on 18 December 2026:
 - **Q1.** Fix the unfair penalty in item 10? Yes. Penalties only count extra turns, and there is none when both players run out in the same turn number.
 - **Q2.** How long should the ticking last? 8 seconds in Tactical, 5 in Standard and Frenetic. It pauses with the game and stops when the turn is passed.
+- **Q3.** On the "No dice" button, "Undo" instead of "Annull"? Yes.
 - The modes are renamed: Easy is now Tactical, and Hard is now Frenetic.
 
 Needed later:
-- **Q3.** On the "No dice" button, is "Undo" OK instead of "Annull"?
 - **Q4.** The Figma logo uses the font Agency FB and the app uses Agdasima, a similar free font. Keep Agdasima?
 - **Q5.** With more sounds being added, do we want a mute button?
 - **Q6.** Which of the "Not decided yet" items do we want?
 
 ## Design reference
 
-Read from Figma on 18 December 2026. The free Figma plan allows about 20 reads a month and around 16 are used, so check here first.
+Read from Figma on 18 December 2026. The free Figma plan's monthly limit was reached that day, so check here first.
 
 **Colours**
 
@@ -168,11 +180,13 @@ Read from Figma on 18 December 2026. The free Figma plan allows about 20 reads a
 |---|---|
 | Timer number | 64 Regular |
 | Last points added | 48 Regular |
-| TIME'S UP!, WINNER, TIE | 40 SemiBold |
+| WINNER, TIE | 40 SemiBold |
+| Start | 40 Regular |
 | Score number | 32 Regular |
 | Point buttons | 30 Regular |
-| Buttons, penalty | 24 Medium |
-| Time's up message | 23 Regular |
+| Pass, penalty | 24 Medium |
+| Other buttons, player names | 24 Regular |
+| Position the phone instruction | 23 Regular |
 | "Score" and other labels | 20 Regular |
 | Turn count | 16 Regular |
 | "No dice" label | 14 Regular |
@@ -181,8 +195,9 @@ Read from Figma on 18 December 2026. The free Figma plan allows about 20 reads a
 
 - Screen edges: 16px at the sides. 8px top and bottom, or 32px on the end screens.
 - Diamond buttons: 80px square, rotated, 1px border in the player's secondary colour.
-- Timer: 100px square, rotated, 3px border.
-- Point, undo and "No dice" buttons: 48px square. Point buttons have a 2px border, "No dice" 1px.
+- Timer: 100px square, rotated, 3px border. Fill for step 3, top to bottom: `#CE1787` at -25% to `#0C85C8` at 92%, swapped for Player 2.
+- Filled button: 160 degree gradient, `#217BCD` at 9% to `#CD218A` at 93%.
+- Undo and "No dice" buttons: 48px square. Point buttons: 48 to 64px square. Point buttons have a 2px border, "No dice" 1px.
 - Rectangular buttons: 24px side and 12px top and bottom padding, with a 2px gradient or 1.5px grey border.
 
 **Screens in Figma** (file `4esfmb8glh05RVCG8rHTyG`, 360 x 780 versions; each also has a 320 x 568 version)
@@ -190,9 +205,9 @@ Read from Figma on 18 December 2026. The free Figma plan allows about 20 reads a
 | Screen | Node | Read in detail |
 |---|---|---|
 | First screen | `1466:863` | Yes |
-| Position the phone | `1466:874` | Not yet |
+| Position the phone | `1466:874` | Yes |
 | Countdown | `1466:1009` | Not yet |
-| Pause | `1466:882` | Not yet |
+| Pause | `1466:882` | Before the owner's latest update |
 | Playing | `1466:951` | Yes |
 | Playing, with penalty | `1321:5427` (320 x 568) | Yes |
 | Time's up | `1466:993` | Yes |

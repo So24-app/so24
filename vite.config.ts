@@ -10,7 +10,6 @@ export default defineConfig({
         alias: {
             '@Components': path.resolve(__dirname, './src/components'),
             '@Contexts': path.resolve(__dirname, './src/contexts'),
-            '@Foundations': path.resolve(__dirname, './src/foundations'),
             '@Hooks': `${path.resolve(__dirname, './src/hooks/')}`,
             '@Icons': `${path.resolve(__dirname, './src/icons/')}`,
             '@Screens': `${path.resolve(__dirname, './src/screens/')}`,

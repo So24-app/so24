@@ -70,7 +70,7 @@ export const OvertimeScreen: React.FC = () => {
                 height="16px"
               />
             )}
-            <Text color="text" size="xxs" weight="regular">
+            <Text variant="small">
               {player2.noDice ? t("haveDice") : t("noDice")}
             </Text>
           </div>
@@ -83,7 +83,7 @@ export const OvertimeScreen: React.FC = () => {
             onClick={() => nextTurn()}
             style={{ marginTop: "20px" }}
           >
-            <Text color="text" size="m" weight="regular">
+            <Text variant="action">
               {t("pass")}
             </Text>
           </Button>
@@ -124,20 +124,20 @@ export const OvertimeScreen: React.FC = () => {
               zIndex: "-1", // this is required because of width
             }}
           >
-            <Text size="xxs" color="text" weight="regular">
+            <Text variant="turn-label" color="grey">
               {t("turn")}{" "}
-              <Text size="xs" color="text" weight="regular">
+              <Text variant="turn-count">
                 {currentPlayerTurn} / 24
               </Text>
             </Text>
           </div>
           <div>
-            <Text color="text" size="xxl" weight="regular">
+            <Text variant="times-up">
               {t("timeIsUp")}
             </Text>
           </div>
           <div>
-            <Text color="text" size="m" weight="regular">
+            <Text variant="body">
               {t("textOvertime")}
             </Text>
           </div>
@@ -176,7 +176,7 @@ export const OvertimeScreen: React.FC = () => {
                 height="16px"
               />
             )}
-            <Text color="text" size="xxs" weight="regular">
+            <Text variant="small">
               {player1.noDice ? t("haveDice") : t("noDice")}
             </Text>
           </div>
@@ -188,7 +188,7 @@ export const OvertimeScreen: React.FC = () => {
             onClick={() => nextTurn()}
             style={{ marginBottom: "20px" }}
           >
-            <Text color="text" size="m" weight="regular">
+            <Text variant="action">
               {t("pass")}
             </Text>
           </Button>

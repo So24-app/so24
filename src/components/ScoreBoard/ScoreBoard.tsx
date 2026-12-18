@@ -45,9 +45,7 @@ export const ScoreBoard: React.FC<ScoreBoardProps> = ({ player1, player2 }) => {
 };
 
 const Label: React.FC<React.PropsWithChildren> = ({ children }) => (
-  <Text size="s" color="text" weight="regular">
-    {children}
-  </Text>
+  <Text variant="label">{children}</Text>
 );
 
 const FinalScore: React.FC<{ points: number; player: Player }> = ({
@@ -65,10 +63,10 @@ const FinalScore: React.FC<{ points: number; player: Player }> = ({
         whiteSpace: "nowrap",
       }}
     >
-      <Text size="l" color={points < 0 ? "penalty" : "text"} weight="regular">
+      <Text variant="points" color={points < 0 ? "penalty" : "text"}>
         {points}
       </Text>
-      <Text size="m" color={player} weight="regular">
+      <Text variant="body" color={player}>
         {t("finalScore")}
       </Text>
     </div>
@@ -76,13 +74,11 @@ const FinalScore: React.FC<{ points: number; player: Player }> = ({
 };
 
 const Score: React.FC<{ points: number }> = ({ points }) => (
-  <Text size="m" color="text" weight="regular">
-    {points > 0 ? `+${points}` : points}
-  </Text>
+  <Text variant="body">{points > 0 ? `+${points}` : points}</Text>
 );
 
 const Penalty: React.FC<{ penalty: number }> = ({ penalty }) => (
-  <Text size="m" color={penalty > 0 ? "penalty" : "text"} weight="regular">
+  <Text variant="body" color={penalty > 0 ? "penalty" : "text"}>
     {penalty > 0 ? `-${penalty}` : "–"}
   </Text>
 );

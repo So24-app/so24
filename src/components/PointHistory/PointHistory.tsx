@@ -16,9 +16,7 @@ export const PointHistory: React.FC<PointHistoryProps> = ({ pointHistory }) => (
     {/* {FIXED: points history visualization, just last point} */}
     {pointHistory.slice(-1).map((points, index) => (
       <Text
-        color="text"
-        weight="regular"
-        size="xxl"
+        variant="last-points"
         key={`point-history-${index}-${points}`}
       >
         +{points.toString()}

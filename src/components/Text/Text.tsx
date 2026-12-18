@@ -1,76 +1,44 @@
 import React from "react";
 import clsx from "clsx";
 
-type FontWeight = "semibold" | "regular";
+// Sizes and weights are defined in styles/variables/_fonts.scss
+export type TextVariant =
+  | "timer"
+  | "last-points"
+  | "times-up"
+  | "title"
+  | "start"
+  | "score"
+  | "points"
+  | "action"
+  | "body"
+  | "instruction"
+  | "label"
+  | "turn-count"
+  | "small"
+  | "turn-label";
 
-export type FontSize = "title" | "xxxl" | "xxl" | "xl" | "l" | "m" | "s" | "xs" | "xxs";
-
-type FontColor = "text" | "player1" | "player2" | "penalty";
+type TextColor = "text" | "grey" | "player1" | "player2" | "penalty";
 
 interface TextProps {
-  weight: FontWeight;
-  size: FontSize;
-  color: FontColor;
+  variant: TextVariant;
+  color?: TextColor; // default text
 }
 
+const colorClasses: Record<TextColor, string> = {
+  text: "-c-text",
+  grey: "-c-grey",
+  player1: "-c-player1-secondary",
+  player2: "-c-player2-secondary",
+  penalty: "-c-penalty",
+};
+
 export const Text: React.FC<React.PropsWithChildren<TextProps>> = ({
-  color,
-  weight,
-  size,
+  variant,
+  color = "text",
   children,
 }) => (
-  <span
-    className={clsx(
-      getFontColorClass(color),
-      getFontWeightClass(weight),
-      getFontSizeClass(size)
-    )}
-  >
+  <span className={clsx(`text-${variant}`, colorClasses[color])}>
     {children}
   </span>
 );
-
-function getFontWeightClass(fontWeight: FontWeight): string {
-  switch (fontWeight) {
-    case "semibold":
-      return "-fw-sb";
-    case "regular":
-      return "-fw-r";
-  }
-}
-
-function getFontSizeClass(fontSize: FontSize): string {
-  switch (fontSize) {
-    case "title":
-      return "-fs-title";
-    case "xxxl":
-      return "-fs-xxxl";
-    case "xxl":
-      return "-fs-xxl";
-    case "xl":
-      return "-fs-xl";
-    case "l":
-      return "-fs-l";
-    case "m":
-      return "-fs-m";
-    case "s":
-      return "-fs-s";
-    case "xs":
-      return "-fs-xs";
-    case "xxs":
-      return "-fs-xxs";
-  }
-}
-
-function getFontColorClass(fontColor: FontColor): string {
-  switch (fontColor) {
-    case "text":
-      return "-c-text";
-    case "player1":
-      return "-c-player1-secondary";
-    case "player2":
-      return "-c-player2-secondary";
-    case "penalty":
-      return "-c-penalty";
-  }
-}

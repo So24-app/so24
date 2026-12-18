@@ -1,17 +1,25 @@
 $font-family: 'Barlow Condensed';
 $logo-font-family: 'Agdasima';
-
-
 $font-size-logo: 48px;
-$font-size-xxxl: 64px;
-$font-size-xxl: 48px;
-$font-size-title: 40px;
-$font-size-xl: 36px;
-$font-size-l: 30px;
-$font-size-m: 24px;
-$font-size-s: 20px;
-$font-size-xs: 16px;
-$font-size-xxs: 14px;
 
-$font-weight-semibold: 600;
 $font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+
+// Every text style in the app: size, weight. Used through the Text component.
+$text-styles: (
+    'timer': (64px, $font-weight-regular),
+    'last-points': (48px, $font-weight-regular),
+    'times-up': (48px, $font-weight-regular),
+    'title': (40px, $font-weight-semibold),
+    'start': (40px, $font-weight-regular),
+    'score': (32px, $font-weight-regular),
+    'points': (30px, $font-weight-regular),
+    'action': (24px, $font-weight-medium),
+    'body': (24px, $font-weight-regular),
+    'instruction': (23px, $font-weight-regular),
+    'label': (20px, $font-weight-regular),
+    'turn-count': (16px, $font-weight-regular),
+    'small': (14px, $font-weight-regular),
+    'turn-label': (13px, $font-weight-regular),
+);

@@ -1,51 +1,13 @@
-.-fs-title {
-    font-size: $font-size-title;
-    line-height: $font-size-title;
-}
-.-fs-xxxl {
-    font-size: $font-size-xxxl;
-    line-height: $font-size-xxxl;
-}
-.-fs-xxl{
-    font-size: $font-size-xxl;
-    line-height: $font-size-xxl;
-}
-.-fs-xl {
-    font-size: $font-size-xl;
-    line-height: $font-size-xl;
+@each $name, $style in $text-styles {
+    .text-#{$name} {
+        font-size: nth($style, 1);
+        line-height: nth($style, 1);
+        font-weight: nth($style, 2);
+    }
 }
 
-.-fs-l {
-    font-size: $font-size-l;
-    line-height: $font-size-l;
-}
-
-.-fs-m {
-    font-size: $font-size-m;
-    line-height: $font-size-m;
-}
-
-.-fs-s {
-    font-size: $font-size-s;
-    line-height: $font-size-s;
-}
-
-.-fs-xs {
-    font-size: $font-size-xs;
-    line-height: $font-size-xs;
-}
-
-.-fs-xxs {
-    font-size: $font-size-xxs;
-    line-height: $font-size-xxs;
-}
-
-.-fw-sb {
-    font-weight: $font-weight-semibold;
-}
-
-.-fw-r {
-    font-weight: $font-weight-regular;
+.text-last-points {
+    letter-spacing: 0.08em;
 }
 
 .-font-logo {

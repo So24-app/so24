@@ -21,7 +21,7 @@ export const StoppedScreen: React.FC = () => {
         disabled
         style={{ marginTop: "20px" }}
       >
-        <Text color="text" size="m" weight="regular">
+        <Text variant="body">
           {t("player", { player: 2 })}
         </Text>
       </Button>
@@ -41,7 +41,7 @@ export const StoppedScreen: React.FC = () => {
           borderOnly
           onClick={() => resumeGame()}
         >
-          <Text color="text" size="m" weight="regular">
+          <Text variant="body">
             {t("continue")}
           </Text>
         </Button>
@@ -52,7 +52,7 @@ export const StoppedScreen: React.FC = () => {
           onClick={() => goLanding()}
           style={{ padding: "0px" }}
         >
-          <Text color="text" size="m" weight="regular">
+          <Text variant="body">
             {t("newGame")}
           </Text>
         </Button>
@@ -63,7 +63,7 @@ export const StoppedScreen: React.FC = () => {
         disabled
         style={{ marginBottom: "20px" }}
       >
-        <Text color="text" size="m" weight="regular">
+        <Text variant="body">
           {t("player", { player: 1 })}
         </Text>
       </Button>

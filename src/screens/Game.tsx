@@ -79,7 +79,7 @@ export const GameScreen: React.FC = () => {
                 height="16px"
               />
             )}
-            <Text color="text" size="xxs" weight="regular">
+            <Text variant="small">
               {player2.noDice ? t("haveDice") : t("noDice")}
             </Text>
           </div>
@@ -92,7 +92,7 @@ export const GameScreen: React.FC = () => {
             onClick={() => handlePass()}
             style={{ marginTop: "20px" }}
           >
-            <Text color="text" size="m" weight="regular">
+            <Text variant="action">
               {t("pass")}
             </Text>
           </Button>
@@ -118,9 +118,9 @@ export const GameScreen: React.FC = () => {
               zIndex: "-1", // this is required because of width
             }}
           >
-            <Text size="xxs" color="text" weight="regular">
+            <Text variant="turn-label" color="grey">
               {t("turn")}{" "}
-              <Text size="xs" color="text" weight="regular">
+              <Text variant="turn-count">
                 {currentPlayerTurn} / 24
               </Text>
             </Text>
@@ -141,7 +141,7 @@ export const GameScreen: React.FC = () => {
               onClick={() => stopGame()}
             >
               <Icon icon="pause" alt="Pause" />
-              <Text color="text" size="xxl" weight="regular">
+              <Text variant="timer">
                 {seconds.toString()}
               </Text>
             </Button>
@@ -237,7 +237,7 @@ export const GameScreen: React.FC = () => {
                 borderOnly
                 onClick={() => addPoints(currentPlayer, i + 1)}
               >
-                <Text color="text" size="l" weight="regular">
+                <Text variant="points">
                   {i + 1}
                 </Text>
               </Button>
@@ -277,7 +277,7 @@ export const GameScreen: React.FC = () => {
                 height="16px"
               />
             )}
-            <Text color="text" size="xxs" weight="regular">
+            <Text variant="small">
               {player1.noDice ? t("haveDice") : t("noDice")}
             </Text>
           </div>
@@ -289,7 +289,7 @@ export const GameScreen: React.FC = () => {
             onClick={() => handlePass()}
             style={{ marginBottom: "20px" }}
           >
-            <Text color="text" size="m" weight="regular">
+            <Text variant="action">
               {t("pass")}
             </Text>
           </Button>

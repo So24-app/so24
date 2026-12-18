@@ -26,7 +26,7 @@ export const StartingScreen: React.FC = () => {
           disabled
           style={{ marginTop: "20px" }}
         >
-          <Text color="text" size="m" weight="regular">
+          <Text variant="body">
             {t("player", { player: 2 })}
           </Text>
         </Button>
@@ -41,7 +41,7 @@ export const StartingScreen: React.FC = () => {
             textAlign: "center",
           }}
         >
-          <Text color="text" size="m" weight="regular">
+          <Text variant="instruction">
             {t("position")}
           </Text>
         </div>
@@ -55,7 +55,7 @@ export const StartingScreen: React.FC = () => {
           onClick={() => startPreGameCountdown()}
         >
           <Icon icon="play" alt="Play" />
-          <Text color="text" size="xl" weight="semibold">
+          <Text variant="start">
             {t("start")}
           </Text>
         </Button>
@@ -76,7 +76,7 @@ export const StartingScreen: React.FC = () => {
           ) : (
             <Icon icon="pause" alt="Pause" />
           )}
-          <Text color="text" size="xl" weight="regular">
+          <Text variant="timer">
             {seconds.toString()}
           </Text>
         </Button>
@@ -89,7 +89,7 @@ export const StartingScreen: React.FC = () => {
           disabled
           style={{ marginBottom: "20px" }}
         >
-          <Text color="text" size="m" weight="regular">
+          <Text variant="body">
             {t("player", { player: 1 })}
           </Text>
         </Button>

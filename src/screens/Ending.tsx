@@ -37,13 +37,13 @@ export const EndingScreen: React.FC = () => {
           height: "100%",
         }}
       >
-        <Text color="text" size="title" weight="semibold">
+        <Text variant="title">
           {winner === "tie" ? t("tie") : t("winner")}
         </Text>
 
         {winner !== "tie" && (
           <Button variant="rotated" color={winner} disabled>
-            <Text color="text" size="m" weight="regular">
+            <Text variant="body">
               {t("player", { player: winner === "player1" ? 1 : 2 })}
             </Text>
           </Button>
@@ -58,7 +58,7 @@ export const EndingScreen: React.FC = () => {
             borderOnly
             onClick={() => goLanding()}
           >
-            <Text color="text" size="xs" weight="regular">
+            <Text variant="body">
               {t("newGame")}
             </Text>
           </Button>
