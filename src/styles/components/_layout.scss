@@ -20,6 +20,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    width: 100%;
     min-height: 0;
 }
 
@@ -45,4 +46,72 @@
     &._timer {
         padding: 20.7px;
     }
+}
+
+// Playing and TIME'S UP!: a player's edge of the screen, with "Pass" in the centre
+.player-corners {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+}
+
+.player-corner {
+    display: flex;
+    flex: 1 1 0;
+
+    &._end {
+        justify-content: flex-end;
+    }
+}
+
+.total-points {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    box-sizing: border-box;
+    min-width: 48px;
+    padding: 4px;
+}
+
+// The minus sign hangs to the left, so that the number stays centred over the score
+.total-points-penalty {
+    display: flex;
+    position: relative;
+}
+
+.total-points-minus {
+    position: absolute;
+    right: 100%;
+    margin-right: 1px;
+}
+
+// Playing: equal space above and below the last points, so they sit halfway between
+// the timer and the point buttons
+.play-area {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 100%;
+}
+
+// Keeps its height when there are no points yet. Undo hangs to the right of the number.
+.last-points {
+    position: relative;
+    height: 48px;
+}
+
+.last-points-undo {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 15px);
+}
+
+.point-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
 }

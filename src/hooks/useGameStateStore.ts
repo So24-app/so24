@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { gameStateStore } from '@Stores/gameState';
+import { Player } from '@Types/types';
 
 export function useGameStateScreen () {
     return useSyncExternalStore(gameStateStore.createSubscriber('screen'), () => gameStateStore.getStateSnapshot().screen);
@@ -32,5 +33,13 @@ export function useGameStatePlayer2 () {
     return useSyncExternalStore(
         gameStateStore.createSubscriber('currentPlayer', 'players'),
         () => gameStateStore.getStateSnapshot().player2,
+    );
+}
+
+// Points lost so far to extra turns
+export function useGameStatePenalty (player: Player) {
+    return useSyncExternalStore(
+        gameStateStore.createSubscriber('currentPlayer', 'players'),
+        () => gameStateStore.calculateWinnerAndPoints()[player].penalty,
     );
 }

@@ -9,25 +9,17 @@ interface NoDiceButtonProps {
   player: Player;
   on: boolean;
   onClick: () => void;
-  flipped?: boolean;
 }
 
 export const NoDiceButton: React.FC<NoDiceButtonProps> = ({
   player,
   on,
   onClick,
-  flipped,
 }) => {
   const { t } = useTranslation();
 
   return (
-    <Button
-      variant="no-dice"
-      player={player}
-      on={on}
-      onClick={onClick}
-      flipped={flipped}
-    >
+    <Button variant="no-dice" player={player} on={on} onClick={onClick}>
       <span className="-df">
         <Icon icon="dieDisabled" alt="" width="16px" height="16px" tinted={on} />
         {on && <Icon icon="annul" alt="" width="16px" height="16px" tinted />}
