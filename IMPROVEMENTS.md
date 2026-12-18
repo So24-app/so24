@@ -9,8 +9,8 @@ This file is where we agree what to improve before any code changes. Items 1 to 
 **Where we are (18 December 2026)**
 - The live app has been played through and compared with the Figma design.
 - Steps 1 and 2 were reviewed by the owner and released on 18 December 2026. They are on `main` and on the live site.
-- Step 3 was reviewed by the owner and is on `main`, but not on the live site yet.
-- Next: release step 3 when the owner asks, then step 4.
+- Step 3 was reviewed by the owner and released on 18 December 2026 too.
+- Next: step 4, on a new branch made from `main`.
 
 **How we work**
 - Agree on an item here before changing code, and build one step at a time.
@@ -118,7 +118,7 @@ The scoreboard was redesigned on 18 December 2026, so far only on the small winn
 - On a 320 x 480 screen, smaller than the smallest target, Position the phone is too tight. Left as it is.
 - Still to check on a real phone: that the buttons on Winner and Tie stay clear of the browser's address bar.
 
-### Step 3: Clearer play (built, not released)
+### Step 3: Clearer play (done and live)
 
 **Decided with the owner on the step 3 mockup (18 December 2026).** These win over Figma and the notes below.
 - Gradient borders: the colours flow around the button, on the three mode buttons, Start and the 3 second countdown.
