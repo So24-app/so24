@@ -10,14 +10,16 @@
     "position": "Position the phone before pressing the \"start\"",
     "turn": "Turn  ",
     "pass": "Pass",
-    "points": "Points",
+    "score": "Score",
+    "finalScore": "Final score",
     "penalty": "Penalty",
-    "easy": "Easy",
+    "tactical": "Tactical",
     "standard": "Standard",
-    "hard": "Hard",
+    "frenetic": "Frenetic",
     "continue": "Continue",
     "timeIsUp": "TIME'S UP!",
     "textOvertime": "If you were moving a die you have to put it in your available dice pool. \n\n Finally, press the Pass button",
-    "winner": "WINNER"
+    "winner": "WINNER",
+    "tie": "TIE"
   }
 }

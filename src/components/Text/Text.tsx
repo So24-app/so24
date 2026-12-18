@@ -3,7 +3,7 @@ import clsx from "clsx";
 
 type FontWeight = "semibold" | "regular";
 
-export type FontSize = "xxxl" | "xxl" | "xl" | "l" | "m" | "s" | "xs" | "xxs";
+export type FontSize = "title" | "xxxl" | "xxl" | "xl" | "l" | "m" | "s" | "xs" | "xxs";
 
 type FontColor = "text" | "player1" | "player2" | "penalty";
 
@@ -41,6 +41,8 @@ function getFontWeightClass(fontWeight: FontWeight): string {
 
 function getFontSizeClass(fontSize: FontSize): string {
   switch (fontSize) {
+    case "title":
+      return "-fs-title";
     case "xxxl":
       return "-fs-xxxl";
     case "xxl":

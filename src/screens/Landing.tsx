@@ -55,7 +55,7 @@ export const LandingScreen: React.FC = () => {
             onClick={() => newGame(40)}
           >
             <Text color="text" size="m" weight="regular">
-              {t("easy")}
+              {t("tactical")}
             </Text>
           </Button>
           <Button
@@ -75,7 +75,7 @@ export const LandingScreen: React.FC = () => {
             onClick={() => newGame(20)}
           >
             <Text color="text" size="m" weight="regular">
-              {t("hard")}
+              {t("frenetic")}
             </Text>
           </Button>
         </div>

@@ -7,9 +7,9 @@ This file is where we agree what to improve before any code changes. Items 1 to 
 ## Start here
 
 **Where we are (18 December 2026)**
-- The live app has been played through and compared with the Figma design. No app code has changed yet.
-- This file is on the branch `docs/improvements-plan`.
-- Next: answer the open questions needed for step 1 (Q1 and Q2), then build step 1.
+- The live app has been played through and compared with the Figma design.
+- Step 1 is built on the branch `feat/step-1-fixes`, made from `docs/improvements-plan`. It is not live yet.
+- The owner reviewed step 1 on 18 December 2026. Next: step 2, on a new branch made from `feat/step-1-fixes`.
 
 **How we work**
 - Agree on an item here before changing code, and build one step at a time.
@@ -19,11 +19,11 @@ This file is where we agree what to improve before any code changes. Items 1 to 
 
 **About the code**
 - React, TypeScript and Vite, with SCSS styles. Nearly all game logic is in `src/stores/gameState.ts`, and each screen is a file in `src/screens/`.
-- Run it with `npm install`, then `npm run dev`.
+- Run it with `npm install`, then `npm run dev`. Run the tests with `npm test`.
 
 ## Game rules: do not change
 
-Confirmed by the owner on 18 December 2026. The app already works this way, except for the tie (item 1) and one penalty case (item 10).
+Confirmed by the owner on 18 December 2026. The live app already works this way, except for the tie (item 1) and one penalty case (item 10), both fixed in step 1.
 
 - **No dice** is not a penalty in itself. Once a player taps it and passes, the other player keeps playing turn after turn.
 - **Extra turns** cost the player who keeps playing: 1 point in total after one extra turn, 3 after two, 5 after three, and so on.
@@ -32,7 +32,9 @@ Confirmed by the owner on 18 December 2026. The app already works this way, exce
 
 ## Proposed order
 
-### Step 1: Fixes
+### Step 1: Fixes (done, not live yet)
+
+"Now" below describes the live app, before these fixes.
 
 **1. Tie screen**
 - Now: equal scores show "WINNER, Player 2".
@@ -43,17 +45,20 @@ Confirmed by the owner on 18 December 2026. The app already works this way, exce
 - Now: the ticking is a single 8-second clip, and passing the turn doesn't stop it.
 - Done when: the ticking stops as soon as the turn is passed or the game ends, and starts from the beginning the next time. Pausing and continuing picks it up where it left off.
 
-**10. Unfair penalty when both run out of dice in the same turn** (needs a decision, see Q1)
+**10. Unfair penalty when both run out of dice in the same turn**
 - From the design notes, and confirmed in the live app on 18 December 2026.
 - Now: on Player 1's turn 2, Player 1 taps "No dice" and then Player 2 does too, before passing. Player 1 loses 1 point. If Player 1 passes first and Player 2 then taps, nobody loses a point.
 - Cause: Player 2 hasn't started turn 2 yet, so the app counts Player 1's normal turn as an extra one.
-- Possible fix: only count a turn as extra if the other player was already out of dice when it started. All other penalties stay the same.
+- Fix: both players always get the same number of normal turns, and only turns beyond that are extra. If Player 2 runs out during Player 1's turn 15, that turn is normal and turn 16 is the first extra one.
+- This also lowers the penalty by 2 points when Player 2 taps "No dice" during Player 1's turn and Player 1 keeps playing: one extra turn now costs 1 point, where the app took 3.
 
 **Also needed here**
 - Fix the type error that stops `npm run build`, otherwise we can't release anything.
 - Add automated tests for scoring, penalties and turn order, so later work can't change the rules by accident.
 
 ### Step 2: Design clean-up
+
+Already done in step 1: the new scoreboard (labels and numbers) on the winner and tie screens, their 40 SemiBold title, and loading the SemiBold font. The owner also asked for the content of both screens to be centred vertically, so keep that even where Figma differs.
 
 **3. Match the Figma design**
 - Needs: nothing more for most screens. Exact values are under "Design reference" below.
@@ -121,9 +126,10 @@ Found in the first review, and not on the owner's list.
 
 ## Open questions
 
-Needed for step 1:
-- **Q1.** Should we fix the unfair penalty in item 10? It's the one exception to "do not change" above.
-- **Q2.** Should the ticking cover the last 8 seconds, as now, or the last 5, as in the older design notes?
+Answered by the owner on 18 December 2026:
+- **Q1.** Fix the unfair penalty in item 10? Yes. Penalties only count extra turns, and there is none when both players run out in the same turn number.
+- **Q2.** How long should the ticking last? 8 seconds in Tactical, 5 in Standard and Frenetic. It pauses with the game and stops when the turn is passed.
+- The modes are renamed: Easy is now Tactical, and Hard is now Frenetic.
 
 Needed later:
 - **Q3.** On the "No dice" button, is "Undo" OK instead of "Annull"?

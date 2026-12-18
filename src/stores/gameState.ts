@@ -32,13 +32,20 @@ export type TimerAmount = 40 | 30 | 20;
 
 const maxTurns = 24 as const;
 
+// How long the ticking plays before the time is up, per mode
+const tickingSeconds: Record<TimerAmount, number> = {
+  40: 8, // Tactical
+  30: 5, // Standard
+  20: 5, // Frenetic
+};
+
 interface PlayerState {
   points: number;
   turn: number;
   penalty: number;
   pointHistory: number[];
   noDice: boolean;
-  endTurn: number;
+  endTurn: number; // last turn the opponent can play without a penalty
 }
 
 interface CountdownState {
@@ -57,6 +64,8 @@ interface GameState {
   currentPlayer: Player;
   countdown: CountdownState;
   timerAmount: TimerAmount;
+  // endTurn of the waiting player when the current turn started, 0 if they still had dice
+  waitingPlayerEndTurn: number;
 }
 
 interface PointsAndWinnerPlayer {
@@ -68,7 +77,7 @@ interface PointsAndWinnerPlayer {
 interface PointsAndWinner {
   player1: PointsAndWinnerPlayer;
   player2: PointsAndWinnerPlayer;
-  winner: Player;
+  winner: Player | "tie";
 }
 
 function createPlayerState(turn: 0 | 1): PlayerState {
@@ -106,9 +115,10 @@ const gameState: GameState = {
   currentPlayer: "player1",
   countdown: createCountdownState("starting", true),
   timerAmount: 30,
+  waitingPlayerEndTurn: 0,
 };
 
-let intervalId: NodeJS.Timeout | null = null;
+let intervalId: ReturnType<typeof setInterval> | null = null;
 
 const startAudio = new Audio("/so24/Start.mp3");
 const tictocAudio = new Audio("/so24/Tictoc.mp3");
@@ -132,8 +142,8 @@ export const gameStateStore = {
       if (
         gameState.screen !== "overtime" &&
         gameState.countdown.type !== "starting" &&
-        gameState.countdown.value <= 8 &&
-        gameState.countdown.value >= 0
+        gameState.countdown.value <= tickingSeconds[gameState.timerAmount] &&
+        gameState.countdown.value > 0
       ) {
         tictocAudio.play().catch((error) => {
           console.error("Autoplay failed:", error);
@@ -158,6 +168,7 @@ export const gameStateStore = {
           return;
         }
 
+        stopTicking();
         gameState.screen = "overtime";
         // FIXED: remove bug of -1 for timeout penalty
         // gameState[gameState.currentPlayer].penalty += 1;
@@ -175,9 +186,7 @@ export const gameStateStore = {
     if (intervalId === null) {
       return;
     }
-    if (gameState.countdown.value < 8) {
-      tictocAudio.pause();
-    }
+    tictocAudio.pause();
 
     gameState.countdown.paused = true;
     clearInterval(intervalId);
@@ -215,7 +224,9 @@ export const gameStateStore = {
   newGame(timerAmount: TimerAmount) {
     gameState.player1 = createPlayerState(1);
     gameState.player2 = createPlayerState(0);
+    gameState.waitingPlayerEndTurn = 0;
     gameStateStore.pauseTimer();
+    stopTicking();
     gameState.timerAmount = timerAmount;
     gameState.countdown = createCountdownState("starting", true, timerAmount);
     gameState.screen = "starting";
@@ -223,12 +234,15 @@ export const gameStateStore = {
     emitChange("countdown", "players", "screen", "currentPlayer");
   },
   nextTurn() {
+    stopTicking();
     gameState[gameState.currentPlayer].pointHistory = [];
 
     if (oppositePlayerHasDie(gameState.currentPlayer)) {
-      gameState.currentPlayer =
-        gameState.currentPlayer === "player1" ? "player2" : "player1";
+      gameState.currentPlayer = getOppositePlayer(gameState.currentPlayer);
     }
+
+    gameState.waitingPlayerEndTurn =
+      gameState[getOppositePlayer(gameState.currentPlayer)].endTurn;
 
     const previousCountdownPauseState = gameState.countdown.paused;
 
@@ -238,11 +252,6 @@ export const gameStateStore = {
       gameState.timerAmount
     );
     gameState.screen = "game";
-
-    console.log(
-      "🚀 ~ nextTurn ~ gameState[gameState.currentPlayer].turn == maxTurn:",
-      gameState[gameState.currentPlayer].turn
-    );
 
     if (gameState[gameState.currentPlayer].turn <= maxTurns) {
       // FIXED: infinity loop on turn 24
@@ -296,7 +305,7 @@ export const gameStateStore = {
   toggleNoDice(player: Player) {
     gameState[player].noDice = !gameState[player].noDice;
     gameState[player].endTurn = gameState[player].noDice
-      ? gameState[player].turn
+      ? getEndTurn(player)
       : 0;
 
     if (gameState.player1.noDice && gameState.player2.noDice) {
@@ -318,6 +327,7 @@ export const gameStateStore = {
     }
 
     gameStateStore.pauseTimer();
+    stopTicking();
     gameState.screen = "ending";
     emitChange("screen");
   },
@@ -331,6 +341,7 @@ export const gameStateStore = {
     }
 
     gameStateStore.pauseTimer();
+    stopTicking();
     gameState.screen = "landing";
     emitChange("screen");
   },
@@ -366,8 +377,7 @@ export const gameStateStore = {
         penalty: player2Penalty,
         totalPoints: player2AdjustedPoints,
       },
-      winner:
-        player1AdjustedPoints > player2AdjustedPoints ? "player1" : "player2",
+      winner: getWinner(player1AdjustedPoints, player2AdjustedPoints),
     };
   },
   subscribe(listenerKey: ListenerKeys, listener: Listener) {
@@ -392,7 +402,40 @@ function emitChange(...listenerKeys: ListenerKeys[]) {
   }
 }
 
-// test this;
+function stopTicking() {
+  tictocAudio.pause();
+  tictocAudio.currentTime = 0;
+}
+
+function getWinner(
+  player1Points: number,
+  player2Points: number
+): PointsAndWinner["winner"] {
+  if (player1Points === player2Points) {
+    return "tie";
+  }
+
+  return player1Points > player2Points ? "player1" : "player2";
+}
+
+// The last turn the opponent can play without a penalty once this player is out of dice.
+function getEndTurn(player: Player): number {
+  const isWaiting = player !== gameState.currentPlayer;
+
+  // They were already out when this turn started: undoing and tapping again changes nothing.
+  if (isWaiting && gameState.waitingPlayerEndTurn > 0) {
+    return gameState.waitingPlayerEndTurn;
+  }
+
+  // Player 1 plays each turn first, so during Player 1's turn 15 Player 2 has only played 14.
+  // Player 1's turn started normally, so it is not an extra one.
+  if (isWaiting && player === "player2") {
+    return gameState.player2.turn + 1;
+  }
+
+  return gameState[player].turn;
+}
+
 function getPlayerTurnPenalty(a: PlayerState, b: PlayerState) {
   if (a.endTurn === 0 || b.turn <= a.endTurn) {
     return 0;
@@ -402,8 +445,9 @@ function getPlayerTurnPenalty(a: PlayerState, b: PlayerState) {
 }
 
 function oppositePlayerHasDie(currentPlayer: Player): boolean {
-  const oppositePlayer: Player =
-    currentPlayer === "player1" ? "player2" : "player1";
+  return !gameState[getOppositePlayer(currentPlayer)].noDice;
+}
 
-  return !gameState[oppositePlayer].noDice;
+function getOppositePlayer(player: Player): Player {
+  return player === "player1" ? "player2" : "player1";
 }
