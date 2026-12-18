@@ -223,7 +223,7 @@ Read from Figma on 18 December 2026. The free Figma plan's monthly limit was rea
 - Filled button: 160 degree gradient, `#217BCD` at 9% to `#CD218A` at 93%.
 - Light gradient (button borders, Start and Countdown): left to right, `#3DADDC` to `#FF59BF`.
 - Undo and "No dice" buttons: 48px square. Point buttons: 48 to 72px square. Point buttons have a 2px border, "No dice" 1px.
-- Rectangular buttons: at least 41px high, with 24px side padding, with a 2px gradient or 1.5px grey border.
+- Rectangular buttons: at least 49px high (41px in Figma, but the owner asked for taller ones), 24px side padding, and a 2px gradient or 1.5px grey border.
 
 **Screens in Figma** (file `4esfmb8glh05RVCG8rHTyG`, 360 x 780 versions; each also has a 320 x 568 version)
 
