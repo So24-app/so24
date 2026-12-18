@@ -15,6 +15,7 @@ This file is where we agree what to improve before any code changes. Items 1 to 
 - Agree on an item here before changing code, and build one step at a time.
 - Work on a branch. The live site, https://so24-app.github.io/so24/, is served from the `docs/` folder on `main`, so pushing a new build there updates it for everyone.
 - `npm run deploy` deletes and replaces `docs/`, so keep notes like this one out of that folder.
+- Show the owner each step in the browser, at 360 x 780 and 320 x 568, before committing it.
 - Ask the owner before pushing or merging.
 
 **About the code**
@@ -55,6 +56,11 @@ Confirmed by the owner on 18 December 2026. The live app already works this way,
 **Also needed here**
 - Fix the type error that stops `npm run build`, otherwise we can't release anything.
 - Add automated tests for scoring, penalties and turn order, so later work can't change the rules by accident.
+
+**Notes from building step 1**
+- The end screens are `src/screens/Ending.tsx`, with the scoreboard in `src/components/ScoreBoard/ScoreBoard.tsx`.
+- The ticking length per mode is `tickingSeconds` in `src/stores/gameState.ts`. The rule tests are in `src/stores/gameState.test.ts`, and should keep passing unchanged through step 2.
+- Still to check: compare the tie screen's spacing with Figma (it was built from the notes in this file), and listen to the ticking on a real phone.
 
 ### Step 2: Design clean-up
 
