@@ -26,39 +26,28 @@ export const EndingScreen: React.FC = () => {
   }, []);
 
   return (
-    <div className="-h-100vh">
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
-          gap: "32px",
-          height: "100%",
-        }}
-      >
-        <Text variant="title">
-          {winner === "tie" ? t("tie") : t("winner")}
-        </Text>
+    <div className="screen _centered _ending">
+      <Text variant="title">
+        {winner === "tie" ? t("tie") : t("winner")}
+      </Text>
 
-        {winner !== "tie" && (
-          <Button variant="diamond" player={winner} disabled>
-            <Text variant="body">
-              {t("player", { player: winner === "player1" ? 1 : 2 })}
-            </Text>
-          </Button>
-        )}
+      {winner !== "tie" && (
+        <Button variant="diamond" player={winner} disabled>
+          <Text variant="body">
+            {t("player", { player: winner === "player1" ? 1 : 2 })}
+          </Text>
+        </Button>
+      )}
 
-        <ScoreBoard player1={player1} player2={player2} />
+      <ScoreBoard player1={player1} player2={player2} />
 
-        <div style={{ display: "flex", gap: "16px", marginTop: "30px" }}>
-          <Button variant="filled" onClick={() => restartGame()}>
-            <Text variant="body">{t("restart")}</Text>
-          </Button>
-          <Button variant="secondary" onClick={() => goLanding()}>
-            <Text variant="body">{t("newGame")}</Text>
-          </Button>
-        </div>
+      <div className="ending-buttons">
+        <Button variant="filled" onClick={() => restartGame()}>
+          <Text variant="body">{t("restart")}</Text>
+        </Button>
+        <Button variant="secondary" onClick={() => goLanding()}>
+          <Text variant="body">{t("newGame")}</Text>
+        </Button>
       </div>
       <Background />
     </div>

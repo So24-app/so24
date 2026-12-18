@@ -5,34 +5,8 @@ interface PointHistoryProps {
   pointHistory: number[];
 }
 
-export const PointHistory: React.FC<PointHistoryProps> = ({ pointHistory }) => (
-  <div
-    style={{
-      display: "flex",
-      alignItems: "end",
-      gap: "8px",
-    }}
-  >
-    {/* {FIXED: points history visualization, just last point} */}
-    {pointHistory.slice(-1).map((points, index) => (
-      <Text
-        variant="last-points"
-        key={`point-history-${index}-${points}`}
-      >
-        +{points.toString()}
-      </Text>
-    ))}
-  </div>
-);
-
-// function getSizeFromIndex (index: number): FontSize {
-//     if (index === 0) {
-//         return 's';
-//     }
-
-//     if (index === 1) {
-//         return 'm';
-//     }
-
-//     return 'l';
-// }
+// Shows only the last points added
+export const PointHistory: React.FC<PointHistoryProps> = ({ pointHistory }) =>
+  pointHistory.length > 0 && (
+    <Text variant="last-points">+{pointHistory[pointHistory.length - 1]}</Text>
+  );

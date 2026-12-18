@@ -9,7 +9,9 @@ This file is where we agree what to improve before any code changes. Items 1 to 
 **Where we are (18 December 2026)**
 - The live app has been played through and compared with the Figma design.
 - Step 1 is built on the branch `feat/step-1-fixes`, made from `docs/improvements-plan`. It is not live yet.
-- The owner reviewed step 1 on 18 December 2026. Next: step 2, on a new branch made from `feat/step-1-fixes`.
+- Step 2 is built on the branch `feat/step-2-design-cleanup`, made from `feat/step-1-fixes`. It is not live yet either.
+- The owner reviewed both steps on 18 December 2026. Nothing has been tried on a real phone yet.
+- Next: step 3, on a new branch made from `feat/step-2-design-cleanup`. Read "Notes for step 3" first.
 
 **How we work**
 - Agree on an item here before changing code, and build one step at a time.
@@ -60,9 +62,11 @@ Confirmed by the owner on 18 December 2026. The live app already works this way,
 **Notes from building step 1**
 - The end screens are `src/screens/Ending.tsx`, with the scoreboard in `src/components/ScoreBoard/ScoreBoard.tsx`.
 - The ticking length per mode is `tickingSeconds` in `src/stores/gameState.ts`. The rule tests are in `src/stores/gameState.test.ts`, and should keep passing unchanged through step 2.
-- Still to check: compare the tie screen's spacing with Figma (it was built from the notes in this file), and listen to the ticking on a real phone.
+- Still to check: listen to the ticking on a real phone. The tie screen's spacing matches the step 2 mockup, but was not compared with Figma itself.
 
-### Step 2: Design clean-up
+### Step 2: Design clean-up (done, not live yet)
+
+"Now" and "Live app" below describe the live app, before this step.
 
 Already done in step 1: the new scoreboard (labels and numbers) on the winner and tie screens, their 40 SemiBold title, and loading the SemiBold font. The owner also asked for the content of both screens to be centred vertically, so keep that even where Figma differs.
 
@@ -98,7 +102,7 @@ The scoreboard was redesigned on 18 December 2026, so far only on the small winn
 - "No dice" when on: the player's light colour, crossed-out die, undo arrow and the label "Undo".
 - "New game" goes to the first screen. "Restart" keeps the same mode and goes to Position the phone.
 - Pause, in order: Continue (gradient fill), New game (grey border), Restart (no border).
-- Winner and Tie: Restart (gradient fill) and New game (grey border) side by side, and 16px more space under the final score row.
+- Winner and Tie: Restart (gradient fill) and New game (grey border) side by side and equally wide (136px), with 16px between them, and 16px more space under the final score row. Three centred columns: Player 1's scores, the die with "Score" and "Penalty", and Player 2's scores. "Final score" lines up with the outer edges of the buttons.
 - Playing and TIME'S UP! share the code for the corners and the Pass button.
 
 **4. Cleaner Text and Button components**
@@ -109,12 +113,28 @@ The scoreboard was redesigned on 18 December 2026, so far only on the small winn
 - Now: the Landing, Starting and Game screens place items at fixed positions, and several screens use fixed widths and heights. This is why Player 1's score floats mid-screen on "TIME'S UP!" on a tall phone.
 - Done when: screens use flex layout and look right on small, medium and tall phones. Decorative backgrounds can still be positioned freely.
 
+**Notes from building step 2**
+- Every screen was measured against the mockup at 360 x 780 and 320 x 568. Nothing overflows.
+- Accepted differences from the mockup: the die on Winner and Tie, and the play and pause icons, sit 1.5 to 2px higher. The "TIME'S UP!" message is left-aligned under its centred title, as in the mockup.
+- On a 320 x 480 screen, smaller than the smallest target, Position the phone is too tight. Left as it is.
+- Still to check on a real phone: that the buttons on Winner and Tie stay clear of the browser's address bar.
+
 ### Step 3: Clearer play
 
+**Notes for step 3**
+- Colours are in `src/styles/variables/_colors.scss` and text styles in `src/styles/variables/_fonts.scss`. Button types are in `src/styles/components/_button.scss` and layout in `src/styles/components/_layout.scss`. Screens have no styles of their own, so add new ones there.
+- Playing and "TIME'S UP!" share `src/components/PlayLayout/PlayLayout.tsx` and `src/components/PlayerCorners/PlayerCorners.tsx`. A change to the corners or Pass shows on both, and so does the penalty.
+- Timer fill: the timer is the `timer` button type. It is a rotated square whose content is rotated back, so a fill that goes down the screen has to allow for the 45 degrees. The time left, from 100 to 0, is `countdown.progress` in `src/stores/gameState.ts`, updated every 100 ms.
+- Start and Countdown use two background layers: solid inside, gradient for the outline. A fill has to sit between them.
+- Player 2's side is rotated 180 degrees as a whole, so animations there are already the right way round for Player 2.
+- Points this turn: `pointHistory` already holds every tap of the turn, but `src/components/PointHistory/PointHistory.tsx` shows only the last one. Undo hangs to the right of it, so check that a longer text fits at 320px.
+- The new "No dice" look from item 6 is already built. What is left is to check that both players can tell at a glance who is out of dice.
+- No animation exists yet, and nothing checks whether the player has turned off motion on their device.
+
 **6. "No dice" button**
-- Now: after tapping, the label changes to "Have dice", which reads like a status instead of an action.
+- Live app: after tapping, the label changes to "Have dice", which reads like a status instead of an action.
 - Design: off is navy with a crossed-out die and "No dice". On is filled with the player's light colour, with the crossed-out die, an undo arrow and the label "Annull".
-- Wording: "Undo", not "Annull" (see Q3). The new look is part of step 2.
+- Wording: "Undo", not "Annull" (see Q3). The new look was built in step 2.
 - Done when: both players can tell at a glance who is out of dice.
 
 **9. Feedback when adding points**
@@ -140,8 +160,7 @@ Found in the first review, and not on the owner's list.
 
 - Save the game, so that refreshing or closing the page doesn't lose it.
 - Prevent an accidental "No dice" tap from ending the game when the other player is already out of dice.
-- Auto-format the code: the linter reports 2,395 errors, almost all formatting.
-- Share the code that the Game and "TIME'S UP!" screens repeat. This fits well with item 5.
+- Auto-format the code: the linter reports 1,616 errors, almost all formatting.
 - Replace the default README with a real one.
 
 ## Open questions
@@ -182,14 +201,19 @@ Read from Figma on 18 December 2026. The free Figma plan's monthly limit was rea
 | Last points added | 48 Regular |
 | WINNER, TIE | 40 SemiBold |
 | Start | 40 Regular |
-| Score number | 32 Regular |
+| Score number during play | 32 Regular |
+| Final score number | 30 Regular |
 | Point buttons | 30 Regular |
 | Pass, penalty | 24 Medium |
 | Other buttons, player names | 24 Regular |
 | Position the phone instruction | 23 Regular |
+| "Final score", and the Score and Penalty numbers on Winner and Tie | 24 Regular |
 | "Score" and other labels | 20 Regular |
 | Turn count | 16 Regular |
 | "No dice" label | 14 Regular |
+| "Turn" label | 13 Regular |
+| So24 title (Agdasima) | 48 Regular |
+| "TIME'S UP!" | 48 Regular |
 
 **Sizes**
 
@@ -197,8 +221,9 @@ Read from Figma on 18 December 2026. The free Figma plan's monthly limit was rea
 - Diamond buttons: 80px square, rotated, 1px border in the player's secondary colour.
 - Timer: 100px square, rotated, 3px border. Fill for step 3, top to bottom: `#CE1787` at -25% to `#0C85C8` at 92%, swapped for Player 2.
 - Filled button: 160 degree gradient, `#217BCD` at 9% to `#CD218A` at 93%.
+- Light gradient (button borders, Start and Countdown): left to right, `#3DADDC` to `#FF59BF`.
 - Undo and "No dice" buttons: 48px square. Point buttons: 48 to 72px square. Point buttons have a 2px border, "No dice" 1px.
-- Rectangular buttons: 24px side and 12px top and bottom padding, with a 2px gradient or 1.5px grey border.
+- Rectangular buttons: at least 41px high, with 24px side padding, with a 2px gradient or 1.5px grey border.
 
 **Screens in Figma** (file `4esfmb8glh05RVCG8rHTyG`, 360 x 780 versions; each also has a 320 x 568 version)
 

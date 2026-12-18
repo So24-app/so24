@@ -26,13 +26,7 @@ const PositionPhone: React.FC = () => {
       </div>
       <div className="screen-middle">
         <div className="screen-half">
-          <div
-            style={{
-              maxWidth: "213px",
-              paddingBottom: "28px",
-              textAlign: "center",
-            }}
-          >
+          <div className="position-instruction">
             <Text variant="instruction">{t("position")}</Text>
           </div>
         </div>

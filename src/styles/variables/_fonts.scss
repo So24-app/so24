@@ -1,6 +1,5 @@
 $font-family: 'Barlow Condensed';
 $logo-font-family: 'Agdasima';
-$font-size-logo: 48px;
 
 $font-weight-regular: 400;
 $font-weight-medium: 500;
@@ -8,6 +7,7 @@ $font-weight-semibold: 600;
 
 // Every text style in the app: size, weight. Used through the Text component.
 $text-styles: (
+    'logo': (48px, $font-weight-regular),
     'timer': (64px, $font-weight-regular),
     'last-points': (48px, $font-weight-regular),
     'times-up': (48px, $font-weight-regular),

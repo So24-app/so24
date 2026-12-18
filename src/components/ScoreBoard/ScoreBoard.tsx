@@ -19,18 +19,9 @@ export const ScoreBoard: React.FC<ScoreBoardProps> = ({ player1, player2 }) => {
   const { t } = useTranslation();
 
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "96px auto 96px",
-        alignItems: "center",
-        justifyItems: "center",
-        gap: "20px 12px",
-        marginTop: "50px",
-      }}
-    >
+    <div className="score-board">
       <FinalScore points={player1.totalPoints} player="player1" />
-      <div style={{ marginBottom: "16px" }}>
+      <div className="score-board-die">
         <Icon icon="die" alt="So24 Logo" height="41px" width="41px" />
       </div>
       <FinalScore points={player2.totalPoints} player="player2" />
@@ -57,15 +48,7 @@ const FinalScore: React.FC<{ points: number; player: Player }> = ({
   const { t } = useTranslation();
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        textAlign: "center",
-        whiteSpace: "nowrap",
-        marginBottom: "16px",
-      }}
-    >
+    <div className="final-score">
       <Text variant="points" color={points < 0 ? "penalty" : "text"}>
         {points}
       </Text>

@@ -10,11 +10,11 @@
     letter-spacing: 0.08em;
 }
 
-.-font-logo {
+.text-logo {
     font-family: $logo-font-family;
 }
 
-.-fs-logo {
-    font-size: $font-size-logo;
-    line-height: $font-size-logo;
+// The only text that runs over two lines and needs more room between them
+.text-instruction {
+    line-height: 1.1;
 }

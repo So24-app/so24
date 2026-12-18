@@ -20,7 +20,7 @@ export const NoDiceButton: React.FC<NoDiceButtonProps> = ({
 
   return (
     <Button variant="no-dice" player={player} on={on} onClick={onClick}>
-      <span className="-df">
+      <span className="no-dice-icons">
         <Icon icon="dieDisabled" alt="" width="16px" height="16px" tinted={on} />
         {on && <Icon icon="annul" alt="" width="16px" height="16px" tinted />}
       </span>

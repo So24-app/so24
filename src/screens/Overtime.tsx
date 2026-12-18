@@ -24,7 +24,7 @@ export const OvertimeScreen: React.FC = () => {
 
   return (
     <PlayLayout onPass={() => nextTurn()}>
-      <div className="-df -dcol -a-ctr" style={{ gap: "32px" }}>
+      <div className="times-up">
         <TurnCount />
         <Text variant="times-up">{t("timeIsUp")}</Text>
         <Text variant="body">{t("textOvertime")}</Text>

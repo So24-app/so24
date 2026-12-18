@@ -45,7 +45,7 @@ export const GameScreen: React.FC = () => {
   return (
     <PlayLayout onPass={handlePass}>
       <TurnCount />
-      <div className="diamond-space _timer" style={{ marginTop: "8px" }}>
+      <div className="diamond-space _timer">
         <Button
           variant="timer"
           player={currentPlayer}

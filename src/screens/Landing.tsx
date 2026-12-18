@@ -11,9 +11,9 @@ export const LandingScreen: React.FC = () => {
   const { newGame } = useGameStateContext();
 
   return (
-    <div className="screen _centered" style={{ gap: "64px" }}>
-      <div className="-df -dcol -a-ctr" style={{ gap: "16px" }}>
-        <div className="-font-logo -fs-logo">{t("title")}</div>
+    <div className="screen _centered">
+      <div className="logo">
+        <Text variant="logo">{t("title")}</Text>
         <Icon icon="die" alt="So24 Logo" height="60px" width="60px" />
       </div>
 

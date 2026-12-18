@@ -3,6 +3,7 @@ import clsx from "clsx";
 
 // Sizes and weights are defined in styles/variables/_fonts.scss
 export type TextVariant =
+  | "logo"
   | "timer"
   | "last-points"
   | "times-up"

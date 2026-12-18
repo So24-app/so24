@@ -8,7 +8,7 @@ export const TurnCount: React.FC = () => {
   const turn = useGameStateCurrentPlayerTurn();
 
   return (
-    <div className="-df" style={{ alignItems: "flex-end", gap: "9px" }}>
+    <div className="turn-count">
       <Text variant="turn-label" color="grey">
         {t("turn")}
       </Text>

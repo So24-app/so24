@@ -92,7 +92,10 @@
     background: $background-color;
 
     &:not(._player1, ._player2) {
-        border-image: $gradient-light 1;
+        border-color: transparent;
+        background:
+            linear-gradient($background-color, $background-color) padding-box,
+            $gradient-light border-box;
     }
 
     // The icon sits above the text, which stays centred in the diamond
@@ -136,5 +139,9 @@
         border-color: $grey-color;
         background: var(--secondary);
         color: var(--primary); // tinted icons
+
+        .button-content {
+            gap: 5px;
+        }
     }
 }
