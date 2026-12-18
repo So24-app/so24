@@ -12,6 +12,7 @@
       "@Hooks/*": ["./src/hooks/*"],
       "@Icons/*": ["./src/icons/*"],
       "@Screens/*": ["src/screens/*"],
+      "@Sounds/*": ["./src/sounds/*"],
       "@Stores/*": ["./src/stores/*"],
       "@Types/*": ["./src/types/*"],
     },

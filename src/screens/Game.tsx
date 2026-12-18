@@ -13,6 +13,7 @@ import {
   useGameStateCountdown,
 } from "@Hooks/useGameStateStore";
 import { useGameStateContext } from "@Hooks/useGameStateContext";
+import { playPointsSound } from "@Sounds/pointsSound";
 
 export const GameScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -40,6 +41,11 @@ export const GameScreen: React.FC = () => {
       });
     }
     nextTurn();
+  };
+
+  const handleAddPoints = (points: number) => {
+    addPoints(currentPlayer, points);
+    playPointsSound();
   };
 
   return (
@@ -74,7 +80,7 @@ export const GameScreen: React.FC = () => {
               key={i}
               variant="points"
               player={currentPlayer}
-              onClick={() => addPoints(currentPlayer, i + 1)}
+              onClick={() => handleAddPoints(i + 1)}
             >
               <Text variant="points">{i + 1}</Text>
             </Button>

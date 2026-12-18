@@ -32,7 +32,7 @@ export const PlayerCorners: React.FC<PlayerCornersProps> = ({
   const player1 = useGameStatePlayer1();
   const player2 = useGameStatePlayer2();
   const penalty = useGameStatePenalty(player);
-  const { points, noDice } = player === "player1" ? player1 : player2;
+  const { points, noDice, pointHistory } = player === "player1" ? player1 : player2;
 
   return (
     <div className={clsx("player-corners", flipped && "-t-r180dg")}>
@@ -51,7 +51,12 @@ export const PlayerCorners: React.FC<PlayerCornersProps> = ({
         </div>
       )}
       <div className="player-corner _end">
-        <TotalPoints points={points} penalty={penalty} player={player} />
+        <TotalPoints
+          points={points}
+          penalty={penalty}
+          pointHistory={pointHistory}
+          player={player}
+        />
       </div>
     </div>
   );

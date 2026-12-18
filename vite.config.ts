@@ -13,6 +13,7 @@ export default defineConfig({
             '@Hooks': `${path.resolve(__dirname, './src/hooks/')}`,
             '@Icons': `${path.resolve(__dirname, './src/icons/')}`,
             '@Screens': `${path.resolve(__dirname, './src/screens/')}`,
+            '@Sounds': `${path.resolve(__dirname, './src/sounds/')}`,
             '@Stores': `${path.resolve(__dirname, './src/stores/')}`,
             '@Types': `${path.resolve(__dirname, './src/types/')}`,
         },
