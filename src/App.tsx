@@ -1,5 +1,7 @@
 import { useGameStateScreen } from '@Hooks/useGameStateStore';
 import { LandingScreen } from '@Screens/Landing';
+import { useSkipTutorial } from '@Hooks/useSkipTutorial';
+import { TutorialScreen } from '@Screens/Tutorial';
 import { StartingScreen } from '@Screens/Starting';
 import { GameScreen } from '@Screens/Game';
 import { OvertimeScreen } from '@Screens/Overtime';
@@ -9,12 +11,13 @@ import { useEffect } from 'react';
 
 const PageHandler: React.FC = () => {
     const screen = useGameStateScreen();
+    const skipTutorial = useSkipTutorial();
 
     switch (screen) {
         case 'landing':
             return <LandingScreen />;
         case 'starting':
-            return <StartingScreen />;
+            return skipTutorial ? <StartingScreen /> : <TutorialScreen />;
         case 'game':
             return <GameScreen />;
         case 'overtime':

@@ -10,7 +10,8 @@ This file is where we agree what to improve before any code changes. Items 1 to 
 - The live app has been played through and compared with the Figma design.
 - Steps 1 and 2 were reviewed by the owner and released on 18 December 2026. They are on `main` and on the live site.
 - Step 3 was reviewed by the owner and released on 18 December 2026 too.
-- Next: step 4, on a new branch made from `main`.
+- Step 4 was reviewed by the owner on 18 December 2026 and is committed on the branch `feat/step-4-introduction`. It is not on `main` or the live site yet.
+- Next: release step 4 when the owner asks, then choose from "Not decided yet".
 
 **How we work**
 - Agree on an item here before changing code, and build one step at a time.
@@ -156,12 +157,29 @@ The scoreboard was redesigned on 18 December 2026, so far only on the small winn
 - Idea: the gradient borders move subtly.
 - Done when: the chosen animations run smoothly on a phone, don't delay any tap, and are reduced for people who have turned off motion on their device.
 
-### Step 4: Onboarding
+### Step 4: Onboarding (done, not released)
 
 **8. Short, skippable introduction**
 - Covers: what the app does, passing and the timer, adding points, "No dice" and extra turns.
 - Done when: it appears on first use, can be skipped at any point, doesn't come back once skipped or finished, and can be reopened from the first screen.
 - Comes last so that it shows the final design.
+
+**Decided with the owner on the step 4 mockup (18 December 2026).**
+- Five pages, each with one idea: one phone for both, pass the turn, add your points, out of dice, extra turns. The owner compared them with hints on a greyed-out play screen and chose the pages.
+- The picture is in the centre of the screen. The text is above it, halfway between "Skip tutorial" and the picture.
+- "Pass the turn" shows only the Pass button, without the timer.
+- "Skip tutorial", with an arrow to the right, is at the top right.
+- At the bottom of the first screen there is a "Skip tutorial" checkbox, which stays ticked for the next matches. When it isn't ticked, the tutorial opens after choosing a mode, before Position the phone.
+- Short texts. They are under `tutorial` in `src/locale/en.json`.
+- Skipping or finishing the tutorial ticks the box. Unticking it is how the tutorial is reopened.
+
+**Notes from building step 4**
+- The pages are in `src/screens/Tutorial.tsx`, the pictures in `src/components/TutorialPicture/TutorialPicture.tsx` and the styles in `src/styles/components/_tutorial.scss`.
+- The checkbox is saved in the browser by `src/stores/tutorial.ts`, separately from the game, so the game rules don't know about the tutorial. If the browser blocks storage, it is remembered until the page closes.
+- Next, a swipe or the small diamonds change the page.
+- The pictures of "Add your points" and "Extra turns" move, except for people who turned off motion.
+- At 320 x 568 the first page is the tightest, with 9px above and below the text. A longer text there would not fit.
+- Still to check on a real phone: swiping, that the checkbox stays clear of the browser's address bar, and that the pictures stand still with motion turned off.
 
 ## Not decided yet
 

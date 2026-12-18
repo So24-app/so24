@@ -20,6 +20,34 @@
     "timeIsUp": "TIME'S UP!",
     "textOvertime": "If you were moving a die you have to put it in your available dice pool. Finally, press the Pass button",
     "winner": "WINNER",
-    "tie": "TIE"
+    "tie": "TIE",
+    "skipTutorial": "Skip tutorial",
+    "next": "Next",
+    "gotIt": "Got it",
+    "extraTurn_one": "{{count}} extra turn",
+    "extraTurn_other": "{{count}} extra turns",
+    "tutorial": {
+      "page": "Page {{page}}",
+      "share": {
+        "title": "One phone for both",
+        "text": "Put the phone between you. So24 keeps the time, the turns and the score."
+      },
+      "pass": {
+        "title": "Pass the turn",
+        "text": "Tap “Pass” when your turn is done, before the time runs out."
+      },
+      "points": {
+        "title": "Add your points",
+        "text": "On your turn, tap a number to add points. The arrow undoes the last one."
+      },
+      "noDice": {
+        "title": "Out of dice?",
+        "text": "Tap “No dice”, then pass. The other player keeps playing."
+      },
+      "extraTurns": {
+        "title": "Extra turns",
+        "text": "Playing on alone costs points: 1 after one extra turn, 3 after two, 5 after three."
+      }
+    }
   }
 }

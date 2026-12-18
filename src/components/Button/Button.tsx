@@ -13,6 +13,11 @@ interface RectangularButtonProps extends SharedButtonProps {
   variant: "filled" | "gradient" | "secondary" | "tertiary";
 }
 
+// Only text and an icon, without padding
+interface PlainButtonProps extends SharedButtonProps {
+  variant: "plain";
+}
+
 interface PlayerButtonProps extends SharedButtonProps {
   variant: "diamond" | "points";
   player: Player;
@@ -43,6 +48,7 @@ interface NoDiceButtonProps extends SharedButtonProps {
 
 export type ButtonProps =
   | RectangularButtonProps
+  | PlainButtonProps
   | PlayerButtonProps
   | TimerButtonProps
   | PlayTimerButtonProps

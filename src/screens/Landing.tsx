@@ -4,6 +4,7 @@ import { Background } from "@Components/Background/Background";
 import { Button } from "@Components/Button/Button";
 import { Text } from "@Components/Text/Text";
 import { Icon } from "@Components/Icon/Icon";
+import { SkipTutorialCheckbox } from "@Components/SkipTutorialCheckbox/SkipTutorialCheckbox";
 import { useGameStateContext } from "@Hooks/useGameStateContext";
 
 export const LandingScreen: React.FC = () => {
@@ -11,7 +12,8 @@ export const LandingScreen: React.FC = () => {
   const { newGame } = useGameStateContext();
 
   return (
-    <div className="screen _centered">
+    <div className="screen">
+      <div className="screen-half" />
       <div className="logo">
         <Text variant="logo">{t("title")}</Text>
         <Icon icon="die" alt="So24 Logo" height="60px" width="60px" />
@@ -27,6 +29,11 @@ export const LandingScreen: React.FC = () => {
         <Button variant="gradient" onClick={() => newGame(20)}>
           <Text variant="body">{t("frenetic")}</Text>
         </Button>
+      </div>
+      <div className="screen-half">
+        <div className="skip-tutorial">
+          <SkipTutorialCheckbox />
+        </div>
       </div>
       <Background />
     </div>

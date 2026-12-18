@@ -110,6 +110,16 @@
     background: none;
 }
 
+.button._plain {
+    min-height: 49px;
+    background: none;
+    white-space: nowrap;
+
+    .button-content {
+        gap: 6px;
+    }
+}
+
 // Diamonds: the square is rotated and its content is rotated back
 .button._diamond,
 .button._timer {

@@ -8,18 +8,20 @@ import { Player } from "@Types/types";
 interface NoDiceButtonProps {
   player: Player;
   on: boolean;
-  onClick: () => void;
+  onClick?: () => void;
+  disabled?: boolean;
 }
 
 export const NoDiceButton: React.FC<NoDiceButtonProps> = ({
   player,
   on,
   onClick,
+  disabled,
 }) => {
   const { t } = useTranslation();
 
   return (
-    <Button variant="no-dice" player={player} on={on} onClick={onClick}>
+    <Button variant="no-dice" player={player} on={on} onClick={onClick} disabled={disabled}>
       <span className="no-dice-icons">
         <Icon icon="dieDisabled" alt="" width="16px" height="16px" tinted={on} />
         {on && <Icon icon="annul" alt="" width="16px" height="16px" tinted />}

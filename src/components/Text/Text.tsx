@@ -8,6 +8,7 @@ export type TextVariant =
   | "last-points"
   | "times-up"
   | "title"
+  | "tutorial-title"
   | "start"
   | "score"
   | "points"
