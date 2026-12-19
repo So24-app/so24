@@ -6,12 +6,12 @@ This file is where we agree what to improve before any code changes. Items 1 to 
 
 ## Start here
 
-**Where we are (18 December 2026)**
+**Where we are (19 December 2026)**
 - The live app has been played through and compared with the Figma design.
 - Steps 1 and 2 were reviewed by the owner and released on 18 December 2026. They are on `main` and on the live site.
 - Step 3 was reviewed by the owner and released on 18 December 2026 too.
-- Step 4 was reviewed by the owner on 18 December 2026, and the larger touch areas and "Pass" button on 19 December 2026. Both are on `main`, but not on the live site yet.
-- Next: release step 4 when the owner asks, then choose from "Not decided yet".
+- Step 4 was reviewed by the owner on 18 December 2026, and the larger touch areas and "Pass" button on 19 December 2026. Both were released on 19 December 2026.
+- Next: choose from "Not decided yet".
 
 **How we work**
 - Agree on an item here before changing code, and build one step at a time.
@@ -157,7 +157,7 @@ The scoreboard was redesigned on 18 December 2026, so far only on the small winn
 - Idea: the gradient borders move subtly.
 - Done when: the chosen animations run smoothly on a phone, don't delay any tap, and are reduced for people who have turned off motion on their device.
 
-### Step 4: Onboarding (done, not released)
+### Step 4: Onboarding (done and live)
 
 **8. Short, skippable introduction**
 - Covers: what the app does, passing and the timer, adding points, "No dice" and extra turns.
