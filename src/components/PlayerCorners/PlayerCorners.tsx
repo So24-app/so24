@@ -44,8 +44,8 @@ export const PlayerCorners: React.FC<PlayerCornersProps> = ({
         />
       </div>
       {currentPlayer === player && (
-        <div className="diamond-space">
-          <Button variant="diamond" player={player} onClick={onPass}>
+        <div className="diamond-space _pass">
+          <Button variant="pass" player={player} onClick={onPass}>
             <Text variant="action">{t("pass")}</Text>
           </Button>
         </div>

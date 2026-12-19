@@ -32,6 +32,19 @@
     justify-content: center;
 }
 
+// An invisible edge around a button that also reacts to taps, so it's easier to hit.
+// Neighbouring edges must not overlap, and none may go past the edge of the screen,
+// because that would make the page scroll.
+@mixin touch-area($inset) {
+    position: relative;
+
+    &::before {
+        position: absolute;
+        inset: $inset;
+        content: "";
+    }
+}
+
 // Rectangular
 .button._filled,
 .button._gradient,
@@ -122,6 +135,7 @@
 
 // Diamonds: the square is rotated and its content is rotated back
 .button._diamond,
+.button._pass,
 .button._timer {
     transform: rotate(45deg);
 
@@ -134,13 +148,22 @@
     }
 }
 
-.button._diamond {
+.button._diamond,
+.button._pass {
     width: 80px;
     height: 80px;
     border-width: 1px;
     border-color: var(--secondary);
     background: var(--primary);
     white-space: nowrap;
+}
+
+// As big as the timer. The touch area fills .diamond-space._pass, which cuts off the rest.
+.button._pass {
+    @include touch-area(-60px);
+
+    width: 100px;
+    height: 100px;
 }
 
 // "Giocatore 1" is longer than "Player 1"
@@ -204,11 +227,31 @@
 
 // Squares
 .button._points {
+    // From inside the 2px border: 12px above and below, and half of the gap between buttons
+    @include touch-area(-14px -8px);
+
     flex: 1 1 0;
     max-width: 72px;
     aspect-ratio: 1;
     border-width: 2px;
     border-color: var(--secondary);
+
+    // The outer buttons reach the edge of a phone
+    &:first-child::before {
+        left: -18px;
+    }
+
+    &:last-child::before {
+        right: -18px;
+    }
+
+    // Tall screens have more room above and below
+    @media (min-height: 700px) {
+        &::before {
+            top: -26px;
+            bottom: -26px;
+        }
+    }
 }
 
 .button._undo,
@@ -227,7 +270,10 @@
     border-radius: 2px;
 }
 
+// Taps also count in the corner of the screen, and up to the touch area of "Pass"
 .button._no-dice {
+    @include touch-area(-17px -17px -9px);
+
     width: 56px;
     height: 56px;
     border-width: 1px;

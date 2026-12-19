@@ -10,7 +10,7 @@ This file is where we agree what to improve before any code changes. Items 1 to 
 - The live app has been played through and compared with the Figma design.
 - Steps 1 and 2 were reviewed by the owner and released on 18 December 2026. They are on `main` and on the live site.
 - Step 3 was reviewed by the owner and released on 18 December 2026 too.
-- Step 4 was reviewed by the owner on 18 December 2026 and is committed on the branch `feat/step-4-introduction`. It is not on `main` or the live site yet.
+- Step 4 was reviewed by the owner on 18 December 2026, and the larger touch areas and "Pass" button on 19 December 2026. Both are on `main`, but not on the live site yet.
 - Next: release step 4 when the owner asks, then choose from "Not decided yet".
 
 **How we work**
@@ -252,6 +252,8 @@ Read from Figma on 18 December 2026. The free Figma plan's monthly limit was rea
 
 - Screen edges: 16px at the sides. 8px top and bottom, or 32px on the end screens.
 - Diamond buttons: 80px square, rotated, 1px border in the player's secondary colour.
+- "Pass": 100px square, the same as the timer (80px in Figma, but the owner asked for a bigger one).
+- Touch areas are larger than the buttons look. Point buttons: 12px more above and below (24px on screens at least 700px high), half of the gap between them, and 16px at the outer sides. "No dice": 16px more, into the corner of the screen. "Pass": the whole upright square around the diamond, down to the edge of the screen. They must not overlap.
 - Timer: 100px square, rotated, 3px border. In Figma it fills top to bottom with `#CE1787` at -25% to `#0C85C8` at 92%, swapped for Player 2. The owner chose other colours in step 3.
 - Filled button: 160 degree gradient, `#217BCD` at 9% to `#CD218A` at 93%.
 - Light gradient (button borders, Start and Countdown): left to right, `#3DADDC` to `#FF59BF`.

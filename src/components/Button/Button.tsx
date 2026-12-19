@@ -19,7 +19,7 @@ interface PlainButtonProps extends SharedButtonProps {
 }
 
 interface PlayerButtonProps extends SharedButtonProps {
-  variant: "diamond" | "points";
+  variant: "diamond" | "pass" | "points";
   player: Player;
 }
 

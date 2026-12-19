@@ -44,8 +44,8 @@ const Pass: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="diamond-space">
-      <Button variant="diamond" player="player1" disabled>
+    <div className="diamond-space _pass">
+      <Button variant="pass" player="player1" disabled>
         <Text variant="action">{t("pass")}</Text>
       </Button>
     </div>

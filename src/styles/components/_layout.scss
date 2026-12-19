@@ -175,8 +175,16 @@
 .diamond-space {
     padding: 16.5px;
 
-    &._timer {
+    &._timer,
+    &._pass {
         padding: 20.7px;
+    }
+
+    // Taps count in this whole square, and in the 8px below it, down to the edge of the screen
+    &._pass {
+        overflow: hidden;
+        margin-bottom: -8px;
+        padding-bottom: 28.7px;
     }
 }
 
