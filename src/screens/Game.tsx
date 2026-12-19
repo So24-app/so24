@@ -59,7 +59,7 @@ export const GameScreen: React.FC = () => {
           timeLeftInSteps={(seconds / startingValue) * 100}
           onClick={() => stopGame()}
         >
-          <Icon icon="pause" alt="Pause" />
+          <Icon icon="pause" alt={t("pause")} />
           <Text variant="timer">{seconds.toString()}</Text>
         </Button>
       </div>

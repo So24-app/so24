@@ -1,7 +1,9 @@
+import { readSetting, saveSetting } from "./storage";
+
 // Whether the "Skip tutorial" box is ticked, remembered on this device
 const storageKey = "so24-skip-tutorial";
 
-let skipped = read();
+let skipped = readSetting(storageKey) === "true";
 let listeners: (() => void)[] = [];
 
 export const tutorialStore = {
@@ -10,13 +12,7 @@ export const tutorialStore = {
   },
   setSkipped(value: boolean) {
     skipped = value;
-
-    try {
-      localStorage.setItem(storageKey, String(value));
-    } catch {
-      // Storage can be blocked in the browser: it is then remembered until the page closes
-    }
-
+    saveSetting(storageKey, String(value));
     listeners.forEach((listener) => listener());
   },
   subscribe(listener: () => void) {
@@ -27,11 +23,3 @@ export const tutorialStore = {
     };
   },
 };
-
-function read(): boolean {
-  try {
-    return localStorage.getItem(storageKey) === "true";
-  } catch {
-    return false;
-  }
-}

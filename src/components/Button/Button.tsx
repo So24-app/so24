@@ -36,8 +36,8 @@ interface PlayTimerButtonProps extends SharedButtonProps {
   timeLeftInSteps: number; // the same, once a second, for people who turned off motion
 }
 
-interface UndoButtonProps extends SharedButtonProps {
-  variant: "undo";
+interface SquareButtonProps extends SharedButtonProps {
+  variant: "undo" | "language";
 }
 
 interface NoDiceButtonProps extends SharedButtonProps {
@@ -52,7 +52,7 @@ export type ButtonProps =
   | PlayerButtonProps
   | TimerButtonProps
   | PlayTimerButtonProps
-  | UndoButtonProps
+  | SquareButtonProps
   | NoDiceButtonProps;
 
 // Styles are in styles/components/_button.scss

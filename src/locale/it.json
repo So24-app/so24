@@ -1,0 +1,56 @@
+{
+  "translation": {
+    "title": "So24",
+    "player": "Giocatore {{player}}",
+    "noDice": "Dadi finiti",
+    "undo": "Annulla",
+    "newGame": "Nuova partita",
+    "restart": "Ricomincia",
+    "start": "Inizia",
+    "position": "Posiziona il telefono prima di premere “Inizia”",
+    "turn": "Turno  ",
+    "pass": "Passa",
+    "score": "Punti",
+    "finalScore": "Totale",
+    "penalty": "Penalità",
+    "tactical": "Tattico",
+    "standard": "Standard",
+    "frenetic": "Frenetico",
+    "continue": "Continua",
+    "timeIsUp": "TEMPO SCADUTO!",
+    "textOvertime": "Se stavi muovendo un dado, rimettilo tra i tuoi dadi disponibili. Poi premi il pulsante Passa",
+    "winner": "VITTORIA",
+    "tie": "PAREGGIO",
+    "play": "Avvia",
+    "pause": "Pausa",
+    "changeLanguage": "Lingua: italiano. Passa all’inglese",
+    "skipTutorial": "Salta il tutorial",
+    "next": "Avanti",
+    "startMatch": "Inizia la partita!",
+    "extraTurn_one": "{{count}} turno extra",
+    "extraTurn_other": "{{count}} turni extra",
+    "tutorial": {
+      "page": "Pagina {{page}}",
+      "share": {
+        "title": "Un telefono per due",
+        "text": "Mettete il telefono tra di voi. So24 tiene il tempo, i turni e i punti."
+      },
+      "pass": {
+        "title": "Passa il turno",
+        "text": "Tocca “Passa” quando hai finito il turno, prima che scada il tempo."
+      },
+      "points": {
+        "title": "Aggiungi i punti",
+        "text": "Nel tuo turno, tocca un numero per aggiungere punti. La freccia annulla l’ultimo."
+      },
+      "noDice": {
+        "title": "Finiti i dadi?",
+        "text": "Tocca “Dadi finiti”, poi passa. L’avversario continua a giocare."
+      },
+      "extraTurns": {
+        "title": "Turni extra",
+        "text": "Hai ancora dadi ma l’avversario no? Ogni turno extra costa punti di penalità: 1, 3, 5…"
+      }
+    }
+  }
+}

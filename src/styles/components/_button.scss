@@ -143,6 +143,11 @@
     white-space: nowrap;
 }
 
+// "Giocatore 1" is longer than "Player 1"
+:lang(it) .button._diamond .text-body {
+    font-size: 20px;
+}
+
 .button._timer {
     width: 100px;
     height: 100px;
@@ -206,10 +211,20 @@
     border-color: var(--secondary);
 }
 
-.button._undo {
+.button._undo,
+.button._language {
     width: 48px;
     height: 48px;
     border-radius: 4px;
+}
+
+.button._language .button-content {
+    flex-direction: column;
+    gap: 3px;
+}
+
+.language-flag {
+    border-radius: 2px;
 }
 
 .button._no-dice {

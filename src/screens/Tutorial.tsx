@@ -68,7 +68,10 @@ export const TutorialScreen: React.FC = () => {
       </div>
       <TutorialPicture key={page} page={page} />
       <div className="tutorial-half _bottom">
-        <div className="tutorial-dots">
+        <div
+          className="tutorial-dots"
+          style={{ "--index": index } as React.CSSProperties}
+        >
           {pages.map((p, i) => (
             <button
               key={p}
@@ -78,13 +81,16 @@ export const TutorialScreen: React.FC = () => {
               onClick={() => setIndex(i)}
             />
           ))}
+          <span className="tutorial-die">
+            <Icon icon="dieColor" alt="" width="32px" height="32px" />
+          </span>
         </div>
         <div className="tutorial-next">
           <Button
             variant="filled"
             onClick={() => (isLast ? close() : setIndex(index + 1))}
           >
-            <Text variant="body">{isLast ? t("gotIt") : t("next")}</Text>
+            <Text variant="body">{isLast ? t("startMatch") : t("next")}</Text>
           </Button>
         </div>
       </div>

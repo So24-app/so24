@@ -32,7 +32,7 @@ const PositionPhone: React.FC = () => {
         </div>
         <div className="diamond-space _timer">
           <Button variant="timer" onClick={() => startPreGameCountdown()}>
-            <Icon icon="play" alt="Play" />
+            <Icon icon="play" alt={t("play")} />
             <Text variant="start">{t("start")}</Text>
           </Button>
         </div>
@@ -49,6 +49,7 @@ const PositionPhone: React.FC = () => {
 };
 
 const Countdown: React.FC = () => {
+  const { t } = useTranslation();
   const { pausePreGameCountdown, resumePreGameCountdown } =
     useGameStateContext();
   const { paused, value: seconds } = useGameStateCountdown();
@@ -62,9 +63,9 @@ const Countdown: React.FC = () => {
         }
       >
         {paused ? (
-          <Icon icon="play" alt="Play" />
+          <Icon icon="play" alt={t("play")} />
         ) : (
-          <Icon icon="pause" alt="Pause" />
+          <Icon icon="pause" alt={t("pause")} />
         )}
         <Text variant="timer">{seconds.toString()}</Text>
       </Button>

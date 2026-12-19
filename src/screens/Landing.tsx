@@ -4,6 +4,7 @@ import { Background } from "@Components/Background/Background";
 import { Button } from "@Components/Button/Button";
 import { Text } from "@Components/Text/Text";
 import { Icon } from "@Components/Icon/Icon";
+import { LanguageButton } from "@Components/LanguageButton/LanguageButton";
 import { SkipTutorialCheckbox } from "@Components/SkipTutorialCheckbox/SkipTutorialCheckbox";
 import { useGameStateContext } from "@Hooks/useGameStateContext";
 
@@ -13,7 +14,9 @@ export const LandingScreen: React.FC = () => {
 
   return (
     <div className="screen">
-      <div className="screen-half" />
+      <div className="screen-half landing-top">
+        <LanguageButton />
+      </div>
       <div className="logo">
         <Text variant="logo">{t("title")}</Text>
         <Icon icon="die" alt="So24 Logo" height="60px" width="60px" />

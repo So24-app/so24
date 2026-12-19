@@ -152,6 +152,17 @@
     align-items: flex-end;
 }
 
+// First screen: the language button, in the top right corner
+.landing-top {
+    align-items: flex-start;
+    justify-content: flex-end;
+    width: 100%;
+
+    .button {
+        margin-top: 8px;
+    }
+}
+
 // Buttons stacked at the width of the widest one
 .button-stack {
     display: flex;

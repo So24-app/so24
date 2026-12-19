@@ -21,9 +21,12 @@
     "textOvertime": "If you were moving a die you have to put it in your available dice pool. Finally, press the Pass button",
     "winner": "WINNER",
     "tie": "TIE",
+    "play": "Play",
+    "pause": "Pause",
+    "changeLanguage": "Language: English. Change to Italian",
     "skipTutorial": "Skip tutorial",
     "next": "Next",
-    "gotIt": "Got it",
+    "startMatch": "Start the match!",
     "extraTurn_one": "{{count}} extra turn",
     "extraTurn_other": "{{count}} extra turns",
     "tutorial": {
@@ -46,7 +49,7 @@
       },
       "extraTurns": {
         "title": "Extra turns",
-        "text": "Playing on alone costs points: 1 after one extra turn, 3 after two, 5 after three."
+        "text": "You still have dice but the opponent doesn’t? Every extra turn costs penalty points: 1, 3, 5…"
       }
     }
   }

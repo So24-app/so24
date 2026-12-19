@@ -85,15 +85,32 @@
     width: 100%;
 }
 
+// 24px between the die and "Next": the row is 6px higher than the die on each side
 .tutorial-dots {
     display: flex;
+    position: relative;
+    margin-bottom: 18px;
+}
+
+// Marks the current page. It rolls to the next one, a quarter turn per page.
+.tutorial-die {
+    display: flex;
+    position: absolute;
+    top: 6px;
+    left: 4px;
+    transform: translateX(calc(var(--index) * 40px)) rotate(calc(var(--index) * 90deg));
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.4s ease-in-out;
+    }
 }
 
 .tutorial-dot {
     display: grid;
     place-items: center;
-    width: 28px;
-    height: 36px;
+    width: 40px;
+    height: 44px;
 
     &::before {
         width: 8px;
@@ -103,9 +120,9 @@
         content: "";
     }
 
+    // The die is here
     &[aria-current]::before {
-        transform: rotate(45deg) scale(1.4);
-        background: linear-gradient(135deg, $gradient-light-start, $gradient-light-end);
+        visibility: hidden;
     }
 }
 

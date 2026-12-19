@@ -170,10 +170,16 @@ The scoreboard was redesigned on 18 December 2026, so far only on the small winn
 - "Pass the turn" shows only the Pass button, without the timer.
 - "Skip tutorial", with an arrow to the right, is at the top right.
 - At the bottom of the first screen there is a "Skip tutorial" checkbox, which stays ticked for the next matches. When it isn't ticked, the tutorial opens after choosing a mode, before Position the phone.
-- Short texts. They are under `tutorial` in `src/locale/en.json`.
+- The current page is marked by the coloured So24 die (the app icon without its background), 32px high, which rolls a quarter turn per page: clockwise forwards, the other way backwards. There are 24px between it and "Next". The other pages are small grey diamonds (8px squares). Larger ones were tried and rejected.
+- Short texts. They are under `tutorial` in `src/locale/en.json`. The owner wrote the text of "Extra turns".
 - Skipping or finishing the tutorial ticks the box. Unticking it is how the tutorial is reopened.
 
+- Language: English by default, and Italian. A button with the flag and "EN" or "IT" at the top right of the first screen shows the current language, and a tap changes to the other one. The choice is remembered.
+
 **Notes from building step 4**
+- The Italian texts are in `src/locale/it.json`, and a test checks that both languages have the same texts. The language is set up in `src/i18n.ts`.
+- In Italian, player names in the diamonds are 20px instead of 24px, because "Giocatore 1" is longer. "Final score" is "Totale".
+- The flags are drawings, not emoji, because Windows doesn't show flag emoji.
 - The pages are in `src/screens/Tutorial.tsx`, the pictures in `src/components/TutorialPicture/TutorialPicture.tsx` and the styles in `src/styles/components/_tutorial.scss`.
 - The checkbox is saved in the browser by `src/stores/tutorial.ts`, separately from the game, so the game rules don't know about the tutorial. If the browser blocks storage, it is remembered until the page closes.
 - Next, a swipe or the small diamonds change the page.
