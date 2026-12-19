@@ -194,7 +194,6 @@ Found in the first review, and not on the owner's list.
 - Save the game, so that refreshing or closing the page doesn't lose it.
 - Prevent an accidental "No dice" tap from ending the game when the other player is already out of dice.
 - Auto-format the code: the linter reports 1,616 errors, almost all formatting.
-- Replace the default README with a real one.
 
 ## Open questions
 
